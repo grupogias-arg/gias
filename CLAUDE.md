@@ -367,7 +367,10 @@ Kamal sobre Hetzner. Postgres en la misma máquina. Imágenes en Cloudflare R2
 Paso a paso en `docs/deploy.md`. Dos cosas que no son obvias: Kamal construye
 desde el último **commit** (lo no commiteado no llega), y los seeds se corren
 desde la Mac contra producción por túnel SSH, porque leen `drive/` (excluido
-de la imagen) y convierten fotos con `sips`, que es solo de macOS.
+de la imagen) y convierten fotos con `sips`, que es solo de macOS. Por eso en
+producción `db/seeds.rb` no hace nada sin `SEED_FROM_MAC=true`: el
+`db:prepare` del entrypoint de Docker corre los seeds solo en una base nueva,
+y adentro del contenedor cargaban todo sin fotos.
 
 El definitivo va en **cuentas del grupo** (Hetzner y Cloudflare de
 `grupogias.arg@gmail.com`, con Clara invitada): es una instalación nueva, no

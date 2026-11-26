@@ -27,6 +27,15 @@
 #
 # =============================================================================
 
+# En producción no corre salvo que se pida explícitamente. El entrypoint de
+# Docker hace `db:prepare`, que en una base nueva corre los seeds solo, dentro
+# del contenedor: ahí no hay drive/ ni sips, y el sitio quedaba sin fotos. Los
+# seeds de producción se corren desde la Mac por el túnel (docs/deploy.md).
+if Rails.env.production? && ENV["SEED_FROM_MAC"] != "true"
+  puts "Seeds salteados en producción. Para la carga inicial desde la Mac: SEED_FROM_MAC=true (ver docs/deploy.md)."
+  return
+end
+
 MARK = "[EJEMPLO]".freeze
 
 PLACEHOLDERS = !Rails.env.production? || ENV["SEED_PLACEHOLDERS"] == "true"

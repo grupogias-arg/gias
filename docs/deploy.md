@@ -172,10 +172,15 @@ ssh -i ~/.ssh/gias -N -L 5433:127.0.0.1:5432 root@IP_DEL_SERVIDOR
 En otra:
 
 ```sh
-RAILS_ENV=production DB_HOST=127.0.0.1 DB_PORT=5433 \
+RAILS_ENV=production SEED_FROM_MAC=true DB_HOST=127.0.0.1 DB_PORT=5433 \
 GIAS_DATABASE_PASSWORD=$(bin/rails credentials:fetch database_password) \
 bin/rails db:seed
 ```
+
+Sin `SEED_FROM_MAC=true` los seeds no hacen nada en producción. Es a
+propósito: el entrypoint de Docker corre `db:prepare` al arrancar, y en una
+base nueva eso corre los seeds dentro del contenedor, donde no hay `drive/`,
+y el sitio quedaba con los textos pero sin ninguna foto.
 
 Las publicaciones `[EJEMPLO]` **no** se cargan salvo con
 `SEED_PLACEHOLDERS=true`. Es una decisión del grupo: con ellas o con la sección
