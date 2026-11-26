@@ -7,14 +7,16 @@ image: gias
 
 servers:
   web:
-    - 2.29.9.94
+    - 91.98.133.185
 
 # Let's Encrypt saca el certificado solo, siempre que el dominio ya apunte a
 # la IP de arriba. Se puede tener más de un dominio a la vez (el de prueba y
 # el definitivo) poniendo `hosts:` con una lista en vez de `host:`.
 proxy:
   ssl: true
-  host: gias.morci-the-dog.lat
+  hosts:
+    - gias.com.ar
+    - www.gias.com.ar
 
 # Clave propia del proyecto, no la personal ni la del trabajo. Tiene
 # passphrase: cargarla en el agente con `ssh-add --apple-use-keychain`.
@@ -54,7 +56,7 @@ builder:
 accessories:
   db:
     image: postgres:17
-    host: 2.29.9.94
+    host: 91.98.133.185
     # Solo escucha en el servidor mismo, no hacia internet. El túnel SSH de
     # docs/deploy.md entra por acá para cargar los seeds desde la Mac.
     port: "127.0.0.1:5432:5432"
