@@ -5,10 +5,20 @@
   El contenedor es sticky para que el mapa acompañe mientras se leen las
   campañas, tal como pidió el grupo ("que esté todo en una misma página").
 %>
-<% puntos = campaigns.map { |campaign|
-     { lat: campaign.lat.to_f, lng: campaign.lng.to_f,
-       name: campaign.localized_name, locality: campaign.locality,
-       anchor: "campana-#{campaign.id}" }
+<%#
+  Una campaña puede tener varios puntos (las que recorrieron varias
+  provincias): todos llevan a la misma ficha.
+
+  `url` es para cuando la ficha no está en la página: la home muestra solo las
+  últimas campañas, pero el mapa las tiene todas. Ahí el punto abre la página
+  de campañas en la ficha que corresponde.
+%>
+<% puntos = campaigns.flat_map { |campaign|
+     campaign.map_points.map { |lat, lng, place|
+       { lat: lat, lng: lng, name: campaign.localized_name, place: place,
+         anchor: "campana-#{campaign.id}",
+         url: campaigns_path(anchor: "campana-#{campaign.id}") }
+     }
    } %>
 
 <%# La hoja de Leaflet se carga solo en las páginas que tienen mapa. %>

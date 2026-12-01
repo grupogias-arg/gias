@@ -13,3 +13,15 @@ shared:
   facebook:
   cerzos:
   researchgate:
+
+  # Lugares de trabajo, para el mapita de la página de contacto. Los nombres y
+  # direcciones están en los locales (contacto.sede_*); acá solo el punto.
+  # CERZOS: el edificio, según OpenStreetMap. Agronomía: el campus Palihue de
+  # la UNS (San Andrés 800), donde está el departamento.
+  sedes:
+    - key: sede_cerzos
+      lat: -38.666105
+      lng: -62.234000
+    - key: sede_agro
+      lat: -38.695500
+      lng: -62.249500

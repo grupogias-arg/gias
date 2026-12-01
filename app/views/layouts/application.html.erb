@@ -40,7 +40,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-paper text-ink">
+  <body class="bg-paper text-ink" data-controller="lightbox">
     <a href="#contenido"
        class="sr-only focus:not-sr-only focus:absolute focus:z-70 focus:m-3 focus:bg-accent focus:px-4 focus:py-2 focus:text-paper">
       <%= t("nav.ir_al_contenido") %>
@@ -53,5 +53,6 @@
     </main>
 
     <%= render "shared/footer" %>
+    <%= render "shared/lightbox" %>
   </body>
 </html>

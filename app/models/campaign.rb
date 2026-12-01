@@ -12,6 +12,12 @@ class Campaign < ApplicationRecord
     attachable.variant :lg, resize_to_limit: [ 1600, 1200 ], format: :webp, saver: { quality: 80 }
   end
 
+  # Lugares extra en el mapa, para las campañas que recorrieron más de una
+  # provincia. Se cargan desde el mismo formulario de la campaña.
+  has_many :locations, -> { ordered }, class_name: "CampaignLocation", dependent: :destroy, inverse_of: :campaign
+  accepts_nested_attributes_for :locations, allow_destroy: true,
+                                reject_if: ->(attributes) { attributes.values_at("place", "lat", "lng").all?(&:blank?) }
+
   translates :name, :description
 
   validates :name, presence: true
@@ -31,6 +37,15 @@ class Campaign < ApplicationRecord
   scope :recent, -> { order(year_start: :desc, date: :desc, name: :asc) }
 
   def mappable? = lat.present? && lng.present?
+
+  # Todos los puntos de la campaña en el mapa: el principal y los extra.
+  # Cada uno es [lat, lng, lugar].
+  def map_points
+    points = []
+    points << [ lat.to_f, lng.to_f, locality.presence || province ] if mappable?
+    locations.each { |location| points << [ location.lat.to_f, location.lng.to_f, location.place ] }
+    points
+  end
 
   # Campaña de varios años ("2013–2015"), como las que vinieron del Drive.
   def multi_year? = year_end.present? && year_end != year_start

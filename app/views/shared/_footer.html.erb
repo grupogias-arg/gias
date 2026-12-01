@@ -1,22 +1,32 @@
-<footer class="mt-20 border-t border-hairline bg-paper-2/60">
-  <div class="wrap py-10">
-    <div class="grid gap-8 sm:grid-cols-2">
-      <div>
-        <%# Marca completa y legible, como pide el manual (p.10). La barra de
-            arriba muestra solo la síntesis en celular. %>
-        <%= image_tag "logo.png", alt: t("site.name"), width: 1285, height: 602,
-                      loading: "lazy", class: "h-[52px] w-auto" %>
-      </div>
+<%#
+  Pie: logos y lugares de trabajo (pedido del grupo, diciembre de 2026: sin el
+  renglón de texto con la institución).
 
-      <div class="text-[13px] text-ink-soft">
-        <p class="lbl mb-2"><%= t("equipo.sedes") %></p>
-        <p><%= t("contacto.sede_cerzos") %></p>
-        <p class="mt-1"><%= t("contacto.sede_agro") %></p>
-      </div>
+  El de GIAS es la marca completa y legible que el manual pide ver en la
+  página (p.10), porque la barra de arriba muestra solo la síntesis. Los de
+  CERZOS y BByF son de cada institución, ya achicados para la web (los
+  originales del Drive pesan varios MB); uno que todavía no esté en
+  app/assets/images no se muestra.
+%>
+<% instituciones = [
+     [ "logo-cerzos.webp", "CERZOS (CONICET – UNS)" ],
+     [ "logo-bbyf.webp", "Departamento de Biología, Bioquímica y Farmacia (UNS)" ]
+   ].select { |archivo, _| Rails.root.join("app/assets/images", archivo).exist? } %>
+
+<footer class="mt-20 border-t border-hairline bg-paper-2/60">
+  <div class="wrap grid gap-10 py-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
+    <div class="flex flex-wrap items-center gap-x-10 gap-y-6">
+      <%= image_tag "logo.png", alt: t("site.name"), width: 1285, height: 602,
+                    loading: "lazy", class: "h-[56px] w-auto" %>
+      <% instituciones.each do |archivo, nombre| %>
+        <%= image_tag archivo, alt: nombre, loading: "lazy", class: "h-[52px] w-auto" %>
+      <% end %>
     </div>
 
-    <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
-      <%= t("site.institution") %>
-    </p>
+    <div class="text-[13.5px] text-ink-soft">
+      <p class="lbl mb-2"><%= t("contacto.lugares") %></p>
+      <p><%= t("contacto.sede_cerzos") %></p>
+      <p class="mt-1"><%= t("contacto.sede_agro") %></p>
+    </div>
   </div>
 </footer>

@@ -103,6 +103,14 @@ es:
         description: Descripción
         description_en: Descripción en inglés
         photos: Fotos
+        locations: Otro lugar
+        locations/lat: Latitud del otro lugar
+        locations/lng: Longitud del otro lugar
+        locations/place: Lugar
+      campaign_location:
+        place: Lugar
+        lat: Latitud
+        lng: Longitud
       outreach_item:
         title: Título
         title_en: Título en inglés

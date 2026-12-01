@@ -111,11 +111,26 @@ en:
 
   contacto:
     title: Contact
-    subtitle: Get in touch
     invitacion: >
-      If our work interests you, if you would like to join a field campaign or
-      propose a collaboration, write to us. We also welcome enquiries from
-      students looking for a thesis topic or an internship.
+      If you are as passionate about biodiversity, evolution and arachnids as we
+      are, get in touch! Let's share ideas, explore new questions and think up
+      new projects together. Science is something we build together!
+    presentacion:
+      - >
+        If you enjoy biology, exploring nature, working in the lab and learning
+        how biodiversity arose and evolved, you are in the right place!
+      - >
+        Our group studies the diversity, evolution and classification of
+        mygalomorph spiders. Find out what we do and how you can become part of
+        this fascinating field!
+      - >
+        Would you like us to visit your school, institution or educational
+        space? We can organise science outreach activities to share our work,
+        bring the world of arachnids closer to the community and spark new
+        scientific vocations.
+    ver_datos: Email, phone and address
+    lugares: Workplaces
+    mapa_lugares: Map of our workplaces
     email: Email
     telefono: Phone
     direccion: Address
@@ -130,6 +145,8 @@ en:
   comun:
     pendiente: Pending
     foto_pendiente: Photo pending
+    foto_ampliada: Enlarged photo
+    ampliar_foto: "View larger: %{nombre}"
     idioma: Language
     espanol: Spanish
     ingles: English

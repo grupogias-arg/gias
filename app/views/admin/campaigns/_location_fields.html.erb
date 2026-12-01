@@ -1,0 +1,31 @@
+<%# Un lugar extra de la campaña: nombre del lugar y su punto en el mapa. %>
+<div class="mt-5 border border-hairline bg-white/60 p-4" data-nested-form-row data-controller="coords-picker">
+  <%= location_form.hidden_field :id if location_form.object.persisted? %>
+  <%= location_form.hidden_field :_destroy, value: "0" if location_form.object.persisted? %>
+
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div class="min-w-[220px] flex-1">
+      <%= location_form.label :place, "Lugar", class: "text-[13.5px] text-ink-soft" %>
+      <%= location_form.text_field :place, class: "admin-input", placeholder: "Por ejemplo «Santa Fe» o «Tafí del Valle, Tucumán»" %>
+    </div>
+    <button type="button" class="admin-button cursor-pointer px-3 py-1.5 text-[13.5px]" data-action="nested-form#remove">Sacar este lugar</button>
+  </div>
+
+  <div class="mt-3 h-[260px] w-full border border-hairline" data-coords-picker-target="map"></div>
+
+  <div class="mt-3 grid grid-cols-2 gap-4 sm:max-w-md">
+    <div>
+      <%= location_form.label :lat, "Latitud", class: "text-[13.5px] text-ink-soft" %>
+      <%= location_form.text_field :lat, inputmode: "decimal", class: "admin-input font-mono", placeholder: "-31.6333",
+                                   data: { coords_picker_target: "lat", action: "change->coords-picker#sync" } %>
+    </div>
+    <div>
+      <%= location_form.label :lng, "Longitud", class: "text-[13.5px] text-ink-soft" %>
+      <%= location_form.text_field :lng, inputmode: "decimal", class: "admin-input font-mono", placeholder: "-60.7000",
+                                   data: { coords_picker_target: "lng", action: "change->coords-picker#sync" } %>
+    </div>
+  </div>
+  <% if (errors = location_form.object.errors.full_messages).any? %>
+    <p class="admin-error"><%= errors.to_sentence %></p>
+  <% end %>
+</div>

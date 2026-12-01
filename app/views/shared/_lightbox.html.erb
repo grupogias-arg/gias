@@ -1,0 +1,11 @@
+<%#
+  Visor de fotos en grande (lightbox_controller.js). Uno solo para todo el
+  sitio: las fotos que se pueden agrandar le pasan su versión grande.
+%>
+<dialog class="m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-ink/85"
+        data-lightbox-target="dialog"
+        data-action="click->lightbox#close"
+        aria-label="<%= t("comun.foto_ampliada") %>">
+  <img data-lightbox-target="image" alt=""
+       class="block max-h-[92vh] max-w-[94vw] object-contain">
+</dialog>

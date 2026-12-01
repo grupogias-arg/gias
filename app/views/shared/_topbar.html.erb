@@ -26,23 +26,17 @@
         data-action="keydown.esc->menu#close">
   <div class="wrap flex h-[61px] items-center justify-between gap-4">
     <%#
-      Isologotipo del "Manual de marca GIAS". El manual prohíbe re-tipografiar
-      el nombre (p.9, uso indebido 2), así que acá no va texto al lado: el
-      nombre ya está dentro de la imagen.
-
-      En celular entra solo la síntesis de imagen (la araña), porque a la altura
-      de la barra la bajada del isologotipo quedaría ilegible y el manual pide
-      no achicar la marca hasta ese punto (p.9, uso indebido 5). El manual
-      habilita ese uso de la síntesis sola (p.10) a condición de que la marca
-      completa aparezca visible en la página: está en el pie.
+      Síntesis de imagen del isologotipo (la araña sola), a pedido del grupo,
+      en todos los anchos. El manual habilita ese uso (p.10) a condición de que
+      la marca completa aparezca visible en la página: está en la portada y en
+      el pie. Al lado no va texto: el manual prohíbe re-tipografiar el nombre
+      (p.9, uso indebido 2).
     %>
     <%= link_to (en_portada ? "#portada" : root_path),
                 class: "flex shrink-0 items-center no-underline",
                 "aria-label": t("site.name") do %>
       <%= image_tag "logo-sintesis.png", alt: "", width: 633, height: 513,
-                    class: "h-[30px] w-auto sm:hidden" %>
-      <%= image_tag "logo.png", alt: t("site.name"), width: 1285, height: 602,
-                    class: "hidden h-[38px] w-auto sm:block" %>
+                    class: "h-[34px] w-auto sm:h-[38px]" %>
     <% end %>
 
     <nav class="hidden items-center gap-0.5 menu:flex" aria-label="<%= t("nav.portada") %>">
@@ -52,6 +46,8 @@
     </nav>
 
     <div class="flex shrink-0 items-center gap-3">
+      <%# Correo, Instagram y teléfono a un toque, como pidió el grupo. %>
+      <%= contact_icons css_class: "hidden sm:flex text-ink" %>
       <%= render "shared/language_switch" %>
 
       <button type="button"
@@ -78,6 +74,8 @@
                     class: "block border-b border-hairline/60 py-3 text-[15px] text-ink last:border-0 hover:text-accent",
                     data: { action: "menu#close" } %>
       <% end %>
+      <%# En celular los íconos de contacto no entran en la barra: van acá. %>
+      <%= contact_icons css_class: "-ml-2 mt-3 text-ink sm:hidden", icon_class: "size-6" %>
     </div>
   </nav>
 </header>

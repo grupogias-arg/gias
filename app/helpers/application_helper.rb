@@ -131,16 +131,18 @@ module ApplicationHelper
     end
   end
 
-  # Link del menú: resaltado fuerte en hover, fondo sólido (CLAUDE.md).
+  # Link del menú: resaltado fuerte en hover, fondo sólido (CLAUDE.md), en
+  # terracota a pedido del grupo ("resaltarlo con otro color"). La letra va en
+  # tinta y no en gris: el gris se perdía.
   #
   # `active:` marca el link a mano, para cuando la página actual no es
   # exactamente `path` (el panel resalta la sección también al editar).
   def nav_link_to(label, path, active: current_page?(path), css_class: nil, **options)
     link_to label, path,
             class: [
-              "block px-3 py-2 text-[12.5px] rounded-[2px] transition-colors",
-              ("bg-structure text-paper" if active),
-              ("text-ink-soft hover:bg-structure hover:text-paper" unless active),
+              "block px-3 py-2 text-[14.5px] font-medium rounded-[2px] transition-colors",
+              ("bg-accent text-paper" if active),
+              ("text-ink hover:bg-accent hover:text-paper" unless active),
               css_class
             ],
             **options

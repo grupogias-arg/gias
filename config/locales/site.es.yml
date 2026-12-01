@@ -112,11 +112,30 @@ es:
 
   contacto:
     title: Contacto
-    subtitle: Escribinos
+    # Texto del grupo ("Cosas para editar", diciembre de 2026). La invitación
+    # va en la sección de contacto de la home; la presentación, en la página.
     invitacion: >
-      Si te interesa lo que hacemos, querés sumarte a una campaña o proponer una
-      colaboración, escribinos. También recibimos consultas de estudiantes que
-      buscan tema de tesis o pasantía.
+      Si te apasionan la biodiversidad, la evolución y los arácnidos tanto como
+      a nosotros, ¡contactanos! Compartamos ideas, exploremos nuevas preguntas y
+      pensemos juntos en nuevos proyectos. ¡La ciencia la construimos entre
+      todos!
+    presentacion:
+      - >
+        Si te gusta la biología, explorar la naturaleza, trabajar en el
+        laboratorio y conocer cómo surgió y evolucionó la biodiversidad, ¡estás
+        en el lugar correcto!
+      - >
+        En nuestro grupo investigamos la diversidad, evolución y clasificación
+        de las arañas migalomorfas. ¡Descubrí qué hacemos y cómo podés formar
+        parte de este fascinante campo de estudio!
+      - >
+        ¿Querés que visitemos tu escuela, institución o espacio educativo?
+        Podemos organizar actividades de divulgación científica para compartir
+        nuestro trabajo, acercar el mundo de los arácnidos a la comunidad y
+        despertar nuevas vocaciones científicas.
+    ver_datos: Correo, teléfono y dirección
+    lugares: Lugares de trabajo
+    mapa_lugares: Mapa de los lugares de trabajo
     email: Correo
     telefono: Teléfono
     direccion: Dirección
@@ -131,6 +150,8 @@ es:
   comun:
     pendiente: Pendiente de carga
     foto_pendiente: Foto pendiente
+    foto_ampliada: Foto ampliada
+    ampliar_foto: "Ver en grande: %{nombre}"
     idioma: Idioma
     espanol: Español
     ingles: Inglés

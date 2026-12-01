@@ -7,7 +7,7 @@
     <%= [ campaign.locality, campaign.province ].compact_blank.join(" · ") %>
   </p>
 
-  <h3 class="mt-1 font-serif text-[20px] font-light leading-snug tracking-[-0.012em]">
+  <h3 class="mt-1 font-serif text-[23px] font-light leading-snug tracking-[-0.012em]">
     <%= campaign.localized_name %>
   </h3>
 
@@ -31,19 +31,30 @@
   <%#
     En celular la primera foto va a lo ancho y las otras dos abajo: tres
     columnas a 375px dejan fotos de 110px.
+
+    Cada foto es un botón que la abre en grande (shared/_lightbox), con la
+    variante de 1600px: nunca el original de cámara.
   %>
   <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
     <% photos = campaign.photos.to_a.first(Campaign::EXPECTED_PHOTOS) %>
     <% Campaign::EXPECTED_PHOTOS.times do |index| %>
       <% photo = photos[index] %>
+      <% wide = class_names("col-span-2 sm:col-span-1": index.zero?) %>
       <% if photo %>
-        <%= responsive_image_tag photo,
-                                 sizes: index.zero? ? "(min-width: 1024px) 250px, (min-width: 640px) 30vw, 100vw" : "(min-width: 1024px) 250px, (min-width: 640px) 30vw, 45vw",
-                                 widths: ApplicationHelper::WIDE_VARIANT_WIDTHS,
-                                 alt: campaign.localized_name,
-                                 class: class_names("aspect-[4/3] w-full border border-hairline object-cover", "col-span-2 sm:col-span-1": index.zero?) %>
+        <button type="button"
+                class="<%= class_names("group block cursor-zoom-in overflow-hidden border border-hairline", wide) %>"
+                data-action="lightbox#open"
+                data-lightbox-src-param="<%= url_for(photo.variant(:lg)) %>"
+                data-lightbox-alt-param="<%= campaign.localized_name %>"
+                aria-label="<%= t("comun.ampliar_foto", nombre: campaign.localized_name) %>">
+          <%= responsive_image_tag photo,
+                                   sizes: index.zero? ? "(min-width: 1280px) 300px, (min-width: 640px) 30vw, 100vw" : "(min-width: 1280px) 300px, (min-width: 640px) 30vw, 45vw",
+                                   widths: ApplicationHelper::WIDE_VARIANT_WIDTHS,
+                                   alt: campaign.localized_name,
+                                   class: "aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" %>
+        </button>
       <% else %>
-        <%= photo_placeholder css_class: class_names("aspect-[4/3] w-full", "col-span-2 sm:col-span-1": index.zero?) %>
+        <%= photo_placeholder css_class: class_names("aspect-[4/3] w-full", wide) %>
       <% end %>
     <% end %>
   </div>

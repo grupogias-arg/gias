@@ -79,11 +79,13 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
   perfil público del SIGEVA. Lo cargan los propios investigadores porque
   CONICET los evalúa con eso, así que está curado: en los 107 artículos de
   Ferretti no hay ningún título repetido. En octubre respondía 200, sin
-  Cloudflare ni login. **En noviembre de 2026, a `curl` con su user-agent por
-  defecto le devuelve 403 "Web Application Firewall"** (también la ficha
-  `/fichas/persona/<id>`). Antes de escribir el job, confirmar que un pedido
-  identificado como bot del sitio (user-agent propio con el mail del grupo)
-  pasa; si no, preguntarle a CONICET antes que disfrazarse de navegador. Están los 7 (artículos / congresos): Ferretti 107/83 (+1 libro,
+  Cloudflare ni login. **Desde noviembre de 2026 el firewall rechaza (403) el
+  user-agent por defecto de `curl`**, pero un user-agent propio e identificado
+  pasa (probado el 1/12/2026: ficha, `cargarListado` y `/fichas/produccion/<id>`
+  dan 200). El job usa `GIAS-sitio/1.0 (+https://gias.com.ar; grupogias.arg@gmail.com)`.
+  Si algún día también lo bloquean, preguntarle a CONICET antes que
+  disfrazarse de navegador. `/fichas/persona/<id>` redirige (302) a
+  `/fichas/p/<slug>`: seguir redirecciones. Están los 7 (artículos / congresos): Ferretti 107/83 (+1 libro,
   5 capítulos), Schwerdt 32/25, Nicoletta 10/5, Panchuk 10/17, Allegue 7/6,
   Signorotto 5/3, Millenpeier 4/1.
   - No es una API documentada. La producción se pide con
@@ -197,6 +199,10 @@ Campaign        # campañas
                               # `date` solo donde se conoce la fecha exacta.
   coords_estimated            # true mientras la coordenada sea aproximada
   has_many_attached :photos   # 3 por campaña (Campaign::EXPECTED_PHOTOS)
+  has_many :locations         # CampaignLocation (place, lat, lng): puntos
+                              # extra para las campañas de varias provincias;
+                              # todos llevan a la misma ficha. El principal
+                              # sigue en lat/lng. Se cargan en el panel.
 
 CoverPhoto      # portada: fotos que rotan al lado del logo fijo
   position
@@ -307,8 +313,12 @@ los colores y re-tipografiar el nombre de la marca.
 | `vino` | `#793B51` | paleta extendida | 7.32:1 |
 
 El ocre **no alcanza para texto chico**. Por eso los roles semánticos son:
-`accent` = terracota (links y hovers), `structure` = pizarra (menú activo,
-hover sólido), y el ocre queda para rellenos y titulares grandes.
+`accent` = terracota (links, hovers y, desde diciembre de 2026 a pedido del
+grupo, el menú activo y su hover), `structure` = pizarra (botones del panel,
+bordes de los puntos del mapa), y el ocre queda para rellenos y titulares
+grandes. **Sobre fondo ocre el texto va en tinta, nunca en blanco** (tinta
+sobre ocre da ~5:1): así está la sección de Contacto, que el grupo pidió en
+"el naranjita".
 
 Neutros derivados: papel `#F2F2EE`, papel-2 `#E9E6E0`, tinta `#23282B`,
 tinta-suave `#5E6468`, hairline `#D5D2CA`.
@@ -334,10 +344,11 @@ los nombres científicos.
 sola). Son la marca aprobada y **sí se versionan**: 71 KB entre los dos.
 
 El manual prohíbe re-tipografiar el nombre, así que al lado del logo no va
-texto. En celular la barra muestra solo la síntesis de imagen, porque la bajada
-quedaría ilegible a esa altura (uso indebido 5); el manual lo habilita (p.10)
-a condición de que la marca completa aparezca visible en la página, y está en
-el pie.
+texto. La barra muestra solo la síntesis de imagen en todos los anchos
+(pedido del grupo, diciembre de 2026; antes era solo en celular, porque la
+bajada queda ilegible a esa altura, uso indebido 5). El manual lo habilita
+(p.10) a condición de que la marca completa aparezca visible en la página:
+está grande en la portada y en el pie.
 
 - Menú fijo arriba con resaltado fuerte en hover (fondo sólido, no subrayado)
 - Logo fijo a la izquierda

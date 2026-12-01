@@ -8,10 +8,10 @@
     chiquita. Tiene tope de ancho para que un retrato 4:5 no ocupe la pantalla
     entera. Desde sm, foto y texto en fila.
   %>
-  <div class="w-full max-w-[260px] shrink-0 sm:w-44 lg:w-52">
+  <div class="w-full max-w-[320px] shrink-0 sm:w-56 lg:w-72">
     <% if member.photo.attached? %>
       <%= responsive_image_tag member.photo,
-                               sizes: "(min-width: 1024px) 208px, (min-width: 640px) 176px, 260px",
+                               sizes: "(min-width: 1024px) 288px, (min-width: 640px) 224px, 320px",
                                alt: member.name,
                                class: "aspect-[4/5] w-full border border-hairline object-cover" %>
     <% else %>
@@ -20,7 +20,7 @@
   </div>
 
   <div class="min-w-0">
-    <h3 class="font-serif text-[20px] font-light leading-tight tracking-[-0.012em]"><%= member.name %></h3>
+    <h3 class="font-serif text-[23px] font-light leading-tight tracking-[-0.012em]"><%= member.name %></h3>
 
     <% if member.localized_rank.present? %>
       <p class="lbl mt-1"><%= member.localized_rank %><%= " · #{member.sede}" if member.sede.present? %></p>

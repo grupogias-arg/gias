@@ -85,14 +85,18 @@
 }
 
 @layer components {
-  /* Ancho útil del sitio. Se repite en todas las secciones y en el menú. */
+  /*
+   * Ancho útil del sitio. Se repite en todas las secciones y en el menú.
+   * El grupo pidió márgenes laterales más chicos: 16px en celular, y en
+   * escritorio una caja más ancha (antes 1160px).
+   */
   .wrap {
-    max-width: 1160px;
+    max-width: 1320px;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
   }
   @media (min-width: 64rem) {
-    .wrap { padding-inline: 2rem; }
+    .wrap { padding-inline: 1.75rem; }
   }
 
   /* Franja de sección: separación vertical pareja entre bloques de la home. */

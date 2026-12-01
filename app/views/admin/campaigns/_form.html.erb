@@ -97,6 +97,36 @@
     </div>
   </div>
 
+  <%#
+    Lugares extra: para las campañas que recorrieron varias provincias. Cada
+    uno es otro punto en el mapa del sitio y lleva a esta misma campaña.
+  %>
+  <div class="admin-fieldset" data-controller="nested-form">
+    <div class="admin-field">
+      <p class="admin-label">Otros lugares de esta campaña</p>
+      <p class="admin-hint">
+        Si la campaña pasó por más de una provincia, agregá un lugar por cada una. Cada lugar es otro
+        punto en el mapa del sitio, y todos llevan a esta misma campaña. El de arriba sigue siendo el principal.
+      </p>
+
+      <div data-nested-form-target="list">
+        <%= form.fields_for :locations do |location_form| %>
+          <%= render "admin/campaigns/location_fields", location_form: location_form %>
+        <% end %>
+      </div>
+
+      <template data-nested-form-target="template">
+        <%= form.fields_for :locations, CampaignLocation.new, child_index: "NEW_RECORD" do |location_form| %>
+          <%= render "admin/campaigns/location_fields", location_form: location_form %>
+        <% end %>
+      </template>
+
+      <button type="button" class="admin-button mt-4 cursor-pointer px-3 py-1.5 text-[14px]" data-action="nested-form#add">
+        + Agregar otro lugar
+      </button>
+    </div>
+  </div>
+
   <div class="admin-fieldset">
     <%= admin_field form, :photos,
                     hint: "El sitio muestra las #{Campaign::EXPECTED_PHOTOS} primeras. Podés elegir varias a la vez. No hace falta achicarlas." do %>

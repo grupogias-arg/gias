@@ -14,7 +14,7 @@ class PagesController < ApplicationController
     @projects = Project.recent.with_attached_photo.limit(PREVIEW)
     @campaigns = Campaign.recent.with_attached_photos.limit(PREVIEW)
     @outreach_items = OutreachItem.ordered
-    @mapped_campaigns = Campaign.mapped.recent
+    @mapped_campaigns = Campaign.recent.includes(:locations).select { |campaign| campaign.map_points.any? }
   end
 
   def contact

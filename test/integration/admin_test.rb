@@ -34,7 +34,7 @@ class AdminTest < ActionDispatch::IntegrationTest
 
   test "el menú resalta la sección también al editar" do
     get edit_admin_member_path(@ana)
-    assert_select "nav a.bg-structure", text: "Equipo"
+    assert_select "nav a.bg-accent", text: "Equipo"
   end
 
   test "equipo: alta al final, orden con flechas y baja" do
@@ -91,6 +91,31 @@ class AdminTest < ActionDispatch::IntegrationTest
 
     patch admin_campaign_path(@campaign), params: { campaign: { photos: [ "", queda.signed_id, foto ] } }
     assert_equal 2, @campaign.reload.photos.count
+  end
+
+  test "campañas: otros lugares en el mapa, que se agregan y se sacan" do
+    patch admin_campaign_path(@campaign), params: { campaign: { locations_attributes: {
+      "1" => { place: "Santa Fe", lat: "-31.6", lng: "-60.7" },
+      "2" => { place: "", lat: "", lng: "" } # fila vacía: se ignora
+    } } }
+    assert_equal [ "Santa Fe" ], @campaign.reload.locations.map(&:place)
+
+    get edit_admin_campaign_path(@campaign)
+    assert_select "input[value='Santa Fe']"
+
+    lugar = @campaign.locations.first
+    patch admin_campaign_path(@campaign), params: { campaign: { locations_attributes: {
+      "0" => { id: lugar.id, _destroy: "1" }
+    } } }
+    assert_empty @campaign.reload.locations
+  end
+
+  test "campañas: un lugar sin coordenadas no se guarda" do
+    patch admin_campaign_path(@campaign), params: { campaign: { locations_attributes: {
+      "1" => { place: "Santa Fe", lat: "", lng: "" }
+    } } }
+    assert_response :unprocessable_entity
+    assert_empty @campaign.reload.locations
   end
 
   test "divulgación: se pega el link de YouTube" do

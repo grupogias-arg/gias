@@ -1,14 +1,24 @@
+<%#
+  Adjunto dentro del cuerpo de una novedad (Action Text).
+
+  La plantilla que trae Rails, cuando la foto no tiene epígrafe, muestra el
+  nombre del archivo y el peso ("IMG_20260828_161806.jpg · 2,99 MB"). En una
+  foto eso es ruido: el pie va solo si alguien escribió un epígrafe en Trix.
+  Un archivo que no es imagen sí muestra el nombre, porque es lo único que
+  dice qué es.
+%>
 <figure class="attachment attachment--<%= blob.representable? ? "preview" : "file" %> attachment--<%= blob.filename.extension %>">
   <% if blob.representable? %>
     <%= image_tag blob.representation(resize_to_limit: local_assigns[:in_gallery] ? [ 800, 600 ] : [ 1024, 768 ]) %>
   <% end %>
 
-  <figcaption class="attachment__caption">
-    <% if caption = blob.try(:caption) %>
-      <%= caption %>
-    <% else %>
+  <% caption = blob.try(:caption).presence %>
+  <% if caption %>
+    <figcaption class="attachment__caption"><%= caption %></figcaption>
+  <% elsif !blob.representable? %>
+    <figcaption class="attachment__caption">
       <span class="attachment__name"><%= blob.filename %></span>
       <span class="attachment__size"><%= number_to_human_size blob.byte_size %></span>
-    <% end %>
-  </figcaption>
+    </figcaption>
+  <% end %>
 </figure>

@@ -1,0 +1,17 @@
+<%#
+  Foto de araña al costado del texto de contacto (pedido del grupo). Salen de
+  app/assets/images/contacto/, en orden de nombre: `foto: 0` es la primera
+  (la home usa esa), `foto: 1` la segunda (la página de contacto). Si no
+  hay tantas, usa la primera que haya; si no hay ninguna, no muestra nada.
+
+  Son las de la carpeta CONTACTO del Drive: arañas de estudio sobre fondo
+  blanco. El blanco se convirtió en transparencia (con la sombra como sombra
+  semitransparente), porque van sobre el ocre. Están ya achicadas a 860px: los
+  archivos de app/assets no pasan por las variantes de Active Storage.
+%>
+<% fotos = Rails.root.glob("app/assets/images/contacto/*.{webp,png}").sort %>
+<% foto = fotos[local_assigns.fetch(:foto, 0)] || fotos.first %>
+<% if foto %>
+  <%= image_tag "contacto/#{foto.basename}", alt: "", loading: "lazy", decoding: "async",
+                class: "mx-auto h-auto w-full max-w-[420px]" %>
+<% end %>

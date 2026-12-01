@@ -12,7 +12,8 @@
 <%#
   Logo fijo y fotos que rotan al lado (docs/pedido.md; el grupo mandó un
   ejemplo de cómo se lo imaginan). En celular el logo va arriba y la foto
-  abajo; desde lg, uno al lado del otro.
+  abajo; desde lg, uno al lado del otro. El logo ocupa la columna más ancha:
+  el grupo lo pidió "lo máximo posible".
 
   El logo entero es la marca completa que el manual pide ver en la página
   (p.10), además de la del pie. Es el <h1>: el nombre está dentro de la imagen
@@ -26,11 +27,11 @@
 
 <section id="portada" class="border-b border-hairline bg-paper"
          data-controller="carousel">
-  <div class="wrap grid items-center gap-4 py-8 sm:gap-6 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:py-16">
+  <div class="wrap grid items-center gap-4 py-8 sm:gap-6 sm:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
     <h1>
       <%= image_tag "logo.png", alt: t("site.full_name"), width: 1285, height: 602,
                     fetchpriority: "high",
-                    class: "mx-auto h-auto w-full max-w-[400px] lg:max-w-none" %>
+                    class: "mx-auto h-auto w-full max-w-[560px] lg:max-w-none" %>
     </h1>
 
     <% if fotos.any? %>
@@ -46,7 +47,7 @@
             <div class="absolute inset-0 mix-blend-multiply transition-opacity duration-700 <%= index.zero? ? "opacity-100" : "hidden opacity-0" %>"
                  data-carousel-target="slide">
               <%= responsive_image_tag foto.image, widths: ApplicationHelper::WIDE_VARIANT_WIDTHS,
-                                       sizes: "(min-width: 1024px) 55vw, calc(100vw - 32px)",
+                                       sizes: "(min-width: 1024px) 42vw, calc(100vw - 32px)",
                                        alt: "", loading: (index.zero? ? "eager" : "lazy"),
                                        class: "h-full w-full object-contain" %>
             </div>
@@ -79,7 +80,7 @@
   <div class="wrap grid gap-8 lg:grid-cols-[1fr_320px] lg:gap-14">
     <div>
       <p class="lbl"><%= t("home.intro_label") %></p>
-      <h2 class="mt-2 font-serif text-[26px] font-light leading-[1.12] tracking-[-0.018em] sm:text-[32px]">
+      <h2 class="mt-2 font-serif text-[30px] font-light leading-[1.12] tracking-[-0.018em] sm:text-[38px]">
         <%= t("home.intro_title") %>
       </h2>
       <p class="mt-5 max-w-[66ch] text-[16.5px]"><%= t("home.intro_body") %></p>
@@ -193,7 +194,7 @@
                link: campaigns_path,
                link_label: t("campanas.ver_todas") %>
 
-    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_420px]">
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]">
       <div>
         <% if @campaigns.any? %>
           <%= render @campaigns %>
@@ -244,16 +245,28 @@
 </section>
 
 <%# ── Contacto ────────────────────────────────────────────────────────── %>
-<section id="contacto" class="band border-t border-hairline bg-accent text-paper">
-  <div class="wrap">
-    <p class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-paper/70"><%= t("nav.contacto") %></p>
-    <h2 class="mt-2 font-serif text-[28px] font-light leading-[1.12] tracking-[-0.018em] sm:text-[36px]">
-      <%= t("contacto.subtitle") %>
-    </h2>
-    <p class="mt-4 max-w-[58ch] text-[16.5px] text-paper/85"><%= t("contacto.invitacion") %></p>
+<%#
+  En ocre, a pedido del grupo ("el naranjita"). El texto va en tinta y no en
+  blanco: el ocre da 2.7:1 con el papel y no alcanza para letra chica, pero
+  con la tinta da 5:1 (CLAUDE.md, paleta). La foto de la araña al costado
+  aparece cuando está el archivo (shared/_contact_photo).
+%>
+<section id="contacto" class="band border-t border-hairline bg-ocre text-ink">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-16">
+    <div>
+      <h2 class="font-serif text-[34px] font-light leading-[1.08] tracking-[-0.018em] sm:text-[44px] lg:text-[52px]">
+        <%= t("contacto.title") %>
+      </h2>
+      <p class="mt-5 max-w-[56ch] text-[17.5px] leading-[1.6]"><%= t("contacto.invitacion") %></p>
 
-    <%= link_to t("contacto.title"), contact_path,
-                class: "mt-6 inline-block border border-paper/60 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.11em] hover:bg-paper hover:text-accent",
-                **new_tab %>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <%= contact_icons css_class: "-ml-2", icon_class: "size-6" %>
+        <%= link_to t("contacto.ver_datos"), contact_path,
+                    class: "inline-block border border-ink/70 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.11em] hover:bg-ink hover:text-paper",
+                    **new_tab %>
+      </div>
+    </div>
+
+    <%= render "shared/contact_photo" %>
   </div>
 </section>

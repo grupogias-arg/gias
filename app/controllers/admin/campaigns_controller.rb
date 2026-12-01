@@ -43,6 +43,7 @@ class Admin::CampaignsController < Admin::BaseController
     def campaign_params
       params.expect(campaign: [ :name, :name_en, :locality, :province, :year_start, :year_end,
                                 :date, :days, :description, :description_en,
-                                :lat, :lng, :coords_estimated, photos: [] ])
+                                :lat, :lng, :coords_estimated, photos: [],
+                                locations_attributes: [ [ :id, :place, :lat, :lng, :_destroy ] ] ])
     end
 end
