@@ -22,6 +22,9 @@
         <% if publication.pdf.attached? %>
           <%= link_to t("publicaciones.descargar_pdf"), rails_blob_path(publication.pdf, disposition: "attachment"),
                       class: "text-accent hover:underline", **new_tab %>
+        <% elsif publication.pdf_url.present? %>
+          <%# PDF de acceso abierto alojado por CONICET Digital: no hace falta alojarlo acá. %>
+          <%= link_to t("publicaciones.descargar_pdf"), publication.pdf_url, class: "text-accent hover:underline", **new_tab %>
         <% end %>
       </div>
     </div>

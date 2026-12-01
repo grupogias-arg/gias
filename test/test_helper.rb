@@ -1,6 +1,7 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require "net/http"
 
 module ActiveSupport
   class TestCase
@@ -14,6 +15,23 @@ module ActiveSupport
       yield
     ensure
       object.define_singleton_method(method_name, original)
+    end
+
+    # Varios stubbing anidados: { [ Bicyt, :article ] => ->(id) { … }, … }
+    def stubbing_all(stubs, &block)
+      return yield if stubs.empty?
+
+      (object, method_name), implementation = stubs.first
+      stubbing(object, method_name, implementation) { stubbing_all(stubs.drop(1).to_h, &block) }
+    end
+
+    # Una respuesta HTTP armada a mano, para stubbing(PoliteHttp, :get, …).
+    def fake_response(body, status: 200)
+      klass = Net::HTTPResponse::CODE_TO_OBJ.fetch(status.to_s)
+      klass.new("1.1", status.to_s, "").tap do |response|
+        response.instance_variable_set(:@body, body)
+        response.instance_variable_set(:@read, true)
+      end
     end
   end
 end

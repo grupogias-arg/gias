@@ -69,7 +69,7 @@ publicado, así que el modelo soporta las dos cosas:
 Si se carga a mano: al pegar un DOI se pueden traer título, autores y año
 desde la API de Crossref para no tipear a mano.
 
-#### Sincronización automática — diseñada, sin implementar
+#### Sincronización automática — implementada (diciembre de 2026)
 Evaluado en octubre de 2026: que el listado se actualice solo, para no cargar
 cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
 
@@ -82,10 +82,12 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
   Cloudflare ni login. **Desde noviembre de 2026 el firewall rechaza (403) el
   user-agent por defecto de `curl`**, pero un user-agent propio e identificado
   pasa (probado el 1/12/2026: ficha, `cargarListado` y `/fichas/produccion/<id>`
-  dan 200). El job usa `GIAS-sitio/1.0 (+https://gias.com.ar; grupogias.arg@gmail.com)`.
+  dan 200). Todos los pedidos de afuera (`PoliteHttp`) van con
+  `GIAS-sitio/1.0 (+https://gias.com.ar; mailto:grupogias.arg@gmail.com)`,
+  que sirve también para el "polite pool" de Crossref.
   Si algún día también lo bloquean, preguntarle a CONICET antes que
   disfrazarse de navegador. `/fichas/persona/<id>` redirige (302) a
-  `/fichas/p/<slug>`: seguir redirecciones. Están los 7 (artículos / congresos): Ferretti 107/83 (+1 libro,
+  `/fichas/p/<slug>`. Están los 7 (artículos / congresos): Ferretti 107/83 (+1 libro,
   5 capítulos), Schwerdt 32/25, Nicoletta 10/5, Panchuk 10/17, Allegue 7/6,
   Signorotto 5/3, Millenpeier 4/1.
   - No es una API documentada. La producción se pide con
@@ -93,7 +95,9 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
     y vuelve como HTML. **El formato cambia según el tamaño de la lista**: con
     muchos artículos viene un JSON embebido en
     `cargarListadoBackgroundAJAX(...)`; con pocos, tarjetas HTML con links
-    `/fichas/produccion/<id>`. El parser tiene que soportar las dos formas.
+    `/fichas/produccion/<id>`. `Bicyt.articles` lee las dos y se queda solo
+    con los artículos (no congresos, tesis ni capítulos). Fixtures reales en
+    `test/fixtures/files/bicyt/`.
   - Trae título, autores, año, mes, editorial, ISSN, páginas y
     `handle_repositorio`. **No trae DOI, y en el listado tampoco la revista**:
     el nombre de la revista (y el resumen) está en `/fichas/produccion/<id>`.
@@ -102,18 +106,32 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
     Schwerdt 52301, Nicoletta 436652, Signorotto 478347, Panchuk 428349,
     Millenpeier 477881, Allegue 456846. La ficha
     `bicyt.conicet.gov.ar/fichas/persona/<bicyt_id>` es además el perfil de
-    CONICET, o sea el `conicet_url` que faltaba.
+    CONICET, o sea el `conicet_url` que faltaba. **`Member#bicyt_id` se saca
+    solo de `conicet_url`** al guardar: nadie lo tipea. Con un link de la forma
+    `/fichas/p/<nombre>` (sin número) la persona queda afuera, y el panel lo avisa.
+  - Un artículo en coautoría aparece en la ficha de cada autor **con el mismo
+    ID de producción**: se propone una sola vez. En diciembre de 2026 eran 135
+    artículos distintos entre los 7.
 - **CONICET Digital** (`ri.conicet.gov.ar/handle/<handle>`): 92 de los 107
-  artículos de Ferretti tienen handle. La página del ítem trae `citation_doi`
-  (73 de 92), la licencia y si es `info:eu-repo/semantics/openAccess` (68 de 92).
+  artículos de Ferretti tienen handle. **En 2026 pasó a DSpace 7**: la página
+  del ítem es una app de JavaScript sin metadatos en el HTML. `ConicetDigital`
+  usa la API REST que consume esa app: `/server/api/pid/find?id=hdl:<handle>`
+  trae el DOI (en `dc.relation.alternativeid`, `…/altIdentifier/doi/…`), la
+  revista (`dc.journal.title`) y `dc.rights` con
+  `info:eu-repo/semantics/openAccess`; el PDF es el del bundle `ORIGINAL`.
   **El PDF se enlaza solo si el registro dice openAccess**: los otros 24 también
   muestran un link a PDF, pero sin esa marca (probablemente restringidos). El
   PDF lo aloja CONICET, así que no hace falta alojar nada propio. Su
   `robots.txt` solo bloquea una lista de bots de IA, no a `*`. Tiene OAI-PMH
   (`/oai/request`), pero **va atrasado**: un ítem cargado en mayo de 2026
-  todavía no estaba ahí. Usar la página del ítem.
+  todavía no estaba ahí. Usar la API REST.
 - **Crossref** completa el DOI de los que no tienen handle (15) o lo tienen sin
-  DOI (19). No pide key. Lo que no aparezca se completa a mano al aprobar.
+  DOI (19), con `Crossref.search(title:, year:)`: solo acepta un resultado con
+  el título idéntico (sin contar mayúsculas, acentos ni puntuación) y el año a
+  ±1, porque un DOI equivocado publicaría el link a otro paper. No pide key.
+  Lo que no aparezca se completa a mano al aprobar. Los artículos de los
+  boletines del CERZOS ("Haciendo CyT") no tienen DOI: al aprobarlos, elegir
+  tipo "divulgación".
 
 **Descartados:**
 - **ResearchGate**: sin API pública, `GET /profile/Nelson-Ferretti` devuelve
@@ -127,32 +145,53 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
   y en octubre de 2026 devolvió 429. Si se usa para algo, sacar una key
   gratuita.
 
-**Diseño del job:**
-1. `SyncPublicationsJob`, **semanal** en `config/recurring.yml` (lunes 4 AM;
-   el grupo publica poco, unos 10 artículos por año). Encola un job por
-   integrante. Hay un botón "Buscar publicaciones nuevas ahora" en `/admin`
-   que encola el mismo job.
-2. `FetchMemberWorksJob(member)` compara contra lo conocido por ID de
+**Cómo funciona:**
+1. `SyncPublicationsJob`, **dos veces por mes** en `config/recurring.yml`
+   (días 1 y 15 a las 4 AM, hora argentina). Era semanal; el grupo pidió
+   espaciarlo en diciembre de 2026 porque rara vez publica algo. Hay un
+   botón "Buscar publicaciones nuevas ahora" en `/admin/publicaciones/encontradas`
+   que encola el mismo job (`limits_concurrency`: dos clics no son dos corridas).
+2. El mismo job recorre a los integrantes (no hay un `FetchMemberWorksJob` por
+   persona, como decía el diseño: son 7 pedidos y así queda una sola fila en
+   `sync_runs` con el resultado de todos). Compara contra lo conocido por ID de
    producción de BICYT. Lo nuevo entra como `PublicationCandidate` pendiente.
-3. `EnrichCandidateJob(candidate)`: CONICET Digital, Crossref y la revista
-   desde la ficha del trabajo. Si falla, el candidato queda pendiente sin DOI.
-4. En `/admin` alguien aprueba (se crea la `Publication`) o descarta. Lo
-   descartado se recuerda para no volver a proponerlo.
+3. `EnrichCandidateJob(candidate)` → `PublicationCandidate#enrich!`: la ficha
+   del trabajo (revista y autores completos), CONICET Digital (DOI y PDF
+   abierto) y Crossref. De a uno y con pausa, porque la primera corrida
+   encuentra más de cien. Si falla, el candidato queda pendiente sin DOI.
+4. En `/admin/publicaciones/encontradas` alguien aprueba (se crea la
+   `Publication`) o descarta. Lo descartado se recuerda para no volver a
+   proponerlo, y se puede recuperar. A las incompletas, "Aprobar" les abre el
+   formulario de publicación lleno. "Aprobar las N que están completas" es
+   para la primera carga. Si el DOI ya estaba cargado a mano, no se propone:
+   se vincula sola.
 
 **El job propone, una persona aprueba.** El sitio público lee solo de la base,
 nunca de BICYT en vivo.
 
 **Si algo falla:**
 - Errores de red: `retry_on` con espera. Como el job compara contra lo
-  conocido, la corrida siguiente encuentra lo que se perdió.
+  conocido, la corrida siguiente encuentra lo que se perdió, y vuelve a
+  encolar a los candidatos que quedaron sin completar.
 - **Solo agrega, nunca borra.** Si el parser devuelve 0 para alguien que tenía
-  trabajos (CONICET cambió el HTML), es un error, no un dato.
+  trabajos (CONICET cambió el HTML), es un error, no un dato. "Tenía" se mide
+  con `sync_runs.counts`, los artículos por integrante de la última corrida
+  exitosa. `Bicyt::ParseError` no se reintenta: hay que mirar el parser.
 - No hay mails (etapa 2): cada corrida queda en `sync_runs`, y el panel muestra
-  la última corrida exitosa y avisa si pasaron más de 8 días sin una.
+  la última corrida exitosa y avisa si pasaron más de 18 días sin una
+  (`SyncRun::STALE_AFTER`; entre el 15 y el 1 pueden pasar 17). También en el
+  listado de Publicaciones.
 
-Columnas nuevas: `Member.bicyt_id`, `Publication.bicyt_id` y
-`Publication.source`. Tablas nuevas: `publication_candidates` y `sync_runs`.
-`solid_queue` y `config/recurring.yml` ya están: sin cron ni Sidekiq.
+Columnas: `Member.bicyt_id`, `Publication.bicyt_id`, `Publication.source`
+(`manual` / `bicyt`) y `Publication.pdf_url` (el PDF abierto de CONICET
+Digital; se muestra si no hay `pdf` subido, que gana). Tablas:
+`publication_candidates` y `sync_runs`. Corre en Solid Queue, dentro de Puma
+(`SOLID_QUEUE_IN_PUMA`): sin cron ni Sidekiq.
+
+Mayúsculas: BICYT y Crossref traen revistas y apellidos en mayúsculas;
+`Titlecase.from_caps` los pasa a tipo título. Los títulos de artículos no,
+porque rompería los nombres científicos: si el del SIGEVA está en mayúsculas
+y Crossref lo tiene bien escrito, se usa el de Crossref.
 
 ### Fuera de alcance en esta etapa
 **Suscripción por email con envío automático.** El cliente lo pidió, se
@@ -249,7 +288,9 @@ previa, borrar).
 - **Crossref**: el botón "Traer datos" de Publicaciones completa título,
   autores, año y revista a partir del DOI, solo en los campos vacíos. El
   cliente es `Crossref.work(doi)` (`app/models/crossref.rb`), pensado para que
-  lo reuse `EnrichCandidateJob`; le falta la búsqueda por título.
+  lo reuse `EnrichCandidateJob`, que además usa `Crossref.search`.
+- **Encontradas en CONICET** (`/admin/publicaciones/encontradas`): lo que
+  propone la sincronización con BICYT. Ver "Sincronización automática".
 
 - **Login**: el generador de autenticación de Rails 8, acotado a `/admin`
   (`Admin::BaseController` incluye `Authentication`; el sitio público no pide
@@ -457,7 +498,8 @@ reemplazar, porque el grupo no avisa qué cambió.
   hablaba de "dos o tres". Hoy rotan las 16; que Fiorela saque las que sobren.
 - **Publicaciones científicas** — `drive/PUBLICACIONES/` trae solo el CV
   SIGEVA de Ferretti. Se decidió no cargarlo a mano: las reales llegan con la
-  sincronización de BICYT. Mientras tanto quedan las de `[EJEMPLO]`.
+  sincronización de BICYT, que ya está. Falta que alguien las apruebe en el
+  panel después de la primera búsqueda en producción, y borrar las `[EJEMPLO]`.
 - Descripciones de las campañas
 - **Coordenadas reales de las campañas.** Las cargadas son estimadas a partir
   de la localidad: van con `coords_estimated: true` y el mapa avisa que la

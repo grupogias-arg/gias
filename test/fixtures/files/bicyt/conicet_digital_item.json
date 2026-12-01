@@ -1,0 +1,496 @@
+{
+  "id" : "2dbc3d5c-7399-48a0-85a4-f7f2216697d4",
+  "uuid" : "2dbc3d5c-7399-48a0-85a4-f7f2216697d4",
+  "name" : "A new endemic genus of tarantula (Theraphosidae, Ischnocolinae) from southern Peru",
+  "handle" : "11336/292737",
+  "metadata" : {
+    "dc.conicet.fuente" : [ {
+      "value" : "individual",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.conicet.organizacion" : [ {
+      "value" : "Universidad Nacional del Sur. Departamento de Biología, Bioquímica y Farmacia",
+      "language" : null,
+      "authority" : "12719",
+      "confidence" : 600,
+      "place" : 0
+    }, {
+      "value" : "Consejo Nacional de Investigaciones Científicas y Técnicas. Centro Científico Tecnológico Conicet - Bahía Blanca. Centro de Recursos Naturales Renovables de la Zona Semiárida. Universidad Nacional del Sur. Centro de Recursos Naturales Renovables de la Zona Semiárida",
+      "language" : null,
+      "authority" : "5458",
+      "confidence" : 600,
+      "place" : 1
+    }, {
+      "value" : "Universidad Nacional del Sur. Departamento de Biología, Bioquímica y Farmacia",
+      "language" : null,
+      "authority" : "12719",
+      "confidence" : 600,
+      "place" : 2
+    }, {
+      "value" : "Universidad Nacional de San Antonio Abad del Cusco",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 3
+    }, {
+      "value" : "Museo de Biodiversidad del Perú",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 4
+    }, {
+      "value" : "Museo de Biodiversidad del Perú",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 5
+    }, {
+      "value" : "Museo de Historia Natural de la Universidad Nacional de San Antonio Abad del Cusco",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 6
+    }, {
+      "value" : "Comunidad Campesina Cuispes",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 7
+    }, {
+      "value" : "No especifíca",
+      "language" : null,
+      "authority" : "NE",
+      "confidence" : 600,
+      "place" : 8
+    } ],
+    "dc.conicet.paisOrganizacion" : [ {
+      "value" : "Argentina",
+      "language" : null,
+      "authority" : "1",
+      "confidence" : 600,
+      "place" : 0
+    }, {
+      "value" : "Argentina",
+      "language" : null,
+      "authority" : "1",
+      "confidence" : 600,
+      "place" : 1
+    }, {
+      "value" : "Argentina",
+      "language" : null,
+      "authority" : "1",
+      "confidence" : 600,
+      "place" : 2
+    }, {
+      "value" : "Perú",
+      "language" : null,
+      "authority" : "9",
+      "confidence" : 600,
+      "place" : 3
+    }, {
+      "value" : "Perú",
+      "language" : null,
+      "authority" : "9",
+      "confidence" : 600,
+      "place" : 4
+    }, {
+      "value" : "Perú",
+      "language" : null,
+      "authority" : "9",
+      "confidence" : 600,
+      "place" : 5
+    }, {
+      "value" : "Perú",
+      "language" : null,
+      "authority" : "9",
+      "confidence" : 600,
+      "place" : 6
+    }, {
+      "value" : "Perú",
+      "language" : null,
+      "authority" : "9",
+      "confidence" : 600,
+      "place" : 7
+    }, {
+      "value" : "",
+      "language" : null,
+      "authority" : "",
+      "confidence" : 600,
+      "place" : 8
+    } ],
+    "dc.conicet.produccionid" : [ {
+      "value" : "12989397",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.contributor.author" : [ {
+      "value" : "Beratz, Matías Joel",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "Ferretti, Nelson Edgardo",
+      "language" : null,
+      "authority" : "27105",
+      "confidence" : 600,
+      "place" : 1
+    }, {
+      "value" : "Chaparro, Juan Carlos",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 2
+    }, {
+      "value" : "Ochoa, José A.",
+      "language" : null,
+      "authority" : "RI804",
+      "confidence" : 600,
+      "place" : 3
+    }, {
+      "value" : "Allen, Joshua P.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 4
+    }, {
+      "value" : "West, Rick C.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 5
+    } ],
+    "dc.date.accessioned" : [ {
+      "value" : "2026-07-22T15:32:18Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.available" : [ {
+      "value" : "2026-07-22T15:32:18Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.issued" : [ {
+      "value" : "2026-04",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.updated" : [ {
+      "value" : "2026-05-19T12:19:13Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.abstract" : [ {
+      "value" : "We propose establishing a new genus of mygalomorph spiders in the family Theraphosidae Thorell, 1869, from the Province Calca, Department of Cusco, Peru. The monotypic genus Allpamayu n. gen. with its type species Allpamayu suyuwixsa n. gen, n. sp. is described. Allpamayu n. gen. differs from the known Ischnocolinae Simon, 1892 by the following unique combination of characters: abdomenwith stripes, labium with a low number of cuspules, and clavate trichobothria on tarsi forming two parallel rows along half of tarsus length. Additional characters are palpal bulb of males with two keels, metatarsal ventral tumescence on the first pair of legs, cymbium with long erected setae, spermathecae of females with large subquadrate receptacles and a short wide duct oriented laterally and pointing upwards carrying two to three rounded lobes.",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "Un nouveau genre de tarentule (Theraphosidae, Ischnocolinae) endémique du sud du Pérou. Nous proposons la création d’un nouveau genre d’araignées mygalomorphes au sein de la famille des Theraphosidae Thorell, 1869, provenant de la province de Calca, dans le département de Cusco, au Pérou. Nous décrivons le genre monotypique Allpamayu n. gen. et son espèce type Allpamayu suyuwixsa n. gen., n. sp. Allpamayu n. gen. se distingue des Ischnocolinae Simon, 1892 connues par la combinaison originale de caractères suivante : abdomen strié, labium présentant un faible nombre de cuspules et trichobothries claviformes sur les tarses, formant deux rangées parallèles sur la moitié de la longueur du tarse. De plus, le bulbe palpal des mâles présente deux carènes, une tumescence ventrale métatarsienne existe sur la première paire de pattes, le cymbium est muni de longues soies dressées, et les spermathèques des femelles comportent de grands réceptacles subquadrangulaires et un canal court et large, orienté latéralement et pointant vers le haut, portant deux à trois lobes arrondis.",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    } ],
+    "dc.description.fil" : [ {
+      "value" : "Fil: Beratz, Matías Joel. Universidad Nacional del Sur. Departamento de Biología, Bioquímica y Farmacia; Argentina",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "Fil: Ferretti, Nelson Edgardo. Consejo Nacional de Investigaciones Científicas y Técnicas. Centro Científico Tecnológico Conicet - Bahía Blanca. Centro de Recursos Naturales Renovables de la Zona Semiárida. Universidad Nacional del Sur. Centro de Recursos Naturales Renovables de la Zona Semiárida; Argentina. Universidad Nacional del Sur. Departamento de Biología, Bioquímica y Farmacia; Argentina",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    }, {
+      "value" : "Fil: Chaparro, Juan Carlos. Universidad Nacional de San Antonio Abad del Cusco; Perú. Museo de Biodiversidad del Perú; Perú",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 2
+    }, {
+      "value" : "Fil: Ochoa, José A.. Museo de Biodiversidad del Perú; Perú. Museo de Historia Natural de la Universidad Nacional de San Antonio Abad del Cusco; Perú",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 3
+    }, {
+      "value" : "Fil: Allen, Joshua P.. Comunidad Campesina Cuispes; Perú",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 4
+    }, {
+      "value" : "Fil: West, Rick C.. No especifíca;",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 5
+    } ],
+    "dc.format" : [ {
+      "value" : "application/pdf",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.citation" : [ {
+      "value" : "Beratz, Matías Joel; Ferretti, Nelson Edgardo; Chaparro, Juan Carlos; Ochoa, José A.; Allen, Joshua P.; et al.; A new endemic genus of tarantula (Theraphosidae, Ischnocolinae) from southern Peru; Publications Scientifiques Du Museum; Zoosystema; 48; 9; 4-2026; 273-286",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.institucional" : [ {
+      "value" : "CONICET",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.issn" : [ {
+      "value" : "1280-9551",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.repo" : [ {
+      "value" : "CONICET Digital",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.uri" : [ {
+      "value" : "http://hdl.handle.net/11336/292737",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.journal.ciudad" : [ {
+      "value" : "Paris",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.journal.number" : [ {
+      "value" : "9",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.journal.pagination" : [ {
+      "value" : "273-286",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.journal.pais" : [ {
+      "value" : "Francia",
+      "language" : "es",
+      "authority" : "37",
+      "confidence" : 600,
+      "place" : 0
+    } ],
+    "dc.journal.title" : [ {
+      "value" : "Zoosystema",
+      "language" : "es",
+      "authority" : "6701",
+      "confidence" : 600,
+      "place" : 0
+    } ],
+    "dc.journal.volume" : [ {
+      "value" : "48",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.language.iso" : [ {
+      "value" : "eng",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.publisher" : [ {
+      "value" : "Publications Scientifiques Du Museum",
+      "language" : "es",
+      "authority" : "788",
+      "confidence" : 600,
+      "place" : 0
+    } ],
+    "dc.relation.alternativeid" : [ {
+      "value" : "info:eu-repo/semantics/altIdentifier/url/https://sciencepress.mnhn.fr/en/periodiques/zoosystema/48/9",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "info:eu-repo/semantics/altIdentifier/doi/http://dx.doi.org/10.5252/zoosystema2026v48a9",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    } ],
+    "dc.rights" : [ {
+      "value" : "info:eu-repo/semantics/openAccess",
+      "language" : "*",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.rights.uri" : [ {
+      "value" : "https://creativecommons.org/licenses/by/2.5/ar/",
+      "language" : "*",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.subject" : [ {
+      "value" : "NEOTROPICAL",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "SOUTH AMERICA",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    }, {
+      "value" : "CUSCO",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 2
+    }, {
+      "value" : "HIGH ELEVATION",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 3
+    }, {
+      "value" : "NEW GENUS",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 4
+    }, {
+      "value" : "NEW SPECIES",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 5
+    } ],
+    "dc.subject.classification" : [ {
+      "value" : "Zoología, Ornitología, Entomología, Etología",
+      "language" : "es",
+      "authority" : "46",
+      "confidence" : 600,
+      "place" : 0
+    }, {
+      "value" : "Ciencias Biológicas",
+      "language" : "es",
+      "authority" : "35",
+      "confidence" : 600,
+      "place" : 1
+    }, {
+      "value" : "CIENCIAS NATURALES Y EXACTAS",
+      "language" : "es",
+      "authority" : "1",
+      "confidence" : 600,
+      "place" : 2
+    } ],
+    "dc.title" : [ {
+      "value" : "A new endemic genus of tarantula (Theraphosidae, Ischnocolinae) from southern Peru",
+      "language" : "es",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.type" : [ {
+      "value" : "info:eu-repo/semantics/article",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "info:ar-repo/semantics/artículo",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    }, {
+      "value" : "info:eu-repo/semantics/publishedVersion",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 2
+    } ]
+  },
+  "inArchive" : true,
+  "discoverable" : true,
+  "withdrawn" : false,
+  "lastModified" : "2026-07-22T15:32:45.722Z",
+  "entityType" : null,
+  "type" : "item",
+  "uniqueType" : "core.item",
+  "_links" : {
+    "accessStatus" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/accessStatus"
+    },
+    "bundles" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/bundles"
+    },
+    "identifiers" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/identifiers"
+    },
+    "mappedCollections" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/mappedCollections"
+    },
+    "owningCollection" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/owningCollection"
+    },
+    "relationships" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/relationships"
+    },
+    "version" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/version"
+    },
+    "templateItemOf" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/templateItemOf"
+    },
+    "thumbnail" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/thumbnail"
+    },
+    "submitter" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/submitter"
+    },
+    "self" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4"
+    }
+  }
+}

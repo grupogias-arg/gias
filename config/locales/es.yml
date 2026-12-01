@@ -82,6 +82,8 @@ es:
         doi: DOI
         kind: Tipo
         pdf: PDF
+        pdf_url: Link al PDF
+        bicyt_id: ID de BICYT
       project:
         title: Título
         title_en: Título en inglés

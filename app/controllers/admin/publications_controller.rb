@@ -1,22 +1,28 @@
 class Admin::PublicationsController < Admin::BaseController
   before_action :set_publication, only: %i[edit update destroy]
+  before_action :set_candidate, only: %i[new create]
 
   def index
     @publications = Publication.recent.with_attached_pdf
+    @pending_count = PublicationCandidate.pending.count
   end
 
+  # Con ?candidato=<id> viene de «Aprobar» en las encontradas en CONICET: el
+  # formulario sale lleno con lo que trajo la sincronización.
   def new
-    @publication = Publication.new
+    @publication = @candidate ? @candidate.build_publication_from_candidate : Publication.new
   end
 
   def create
-    @publication = Publication.new(publication_params)
-
-    if @publication.save
-      redirect_to admin_publications_path, notice: "Se agregó «#{@publication.title}»."
+    if @candidate
+      @publication = @candidate.approve(@candidate.build_publication_from_candidate(publication_params))
+      return redirect_to(admin_publication_candidates_path, notice: "Se agregó «#{@publication.title}» a Publicaciones.") if @publication.persisted?
     else
-      render :new, status: :unprocessable_entity
+      @publication = Publication.new(publication_params)
+      return redirect_to(admin_publications_path, notice: "Se agregó «#{@publication.title}».") if @publication.save
     end
+
+    render :new, status: :unprocessable_entity
   end
 
   def edit
@@ -63,8 +69,12 @@ class Admin::PublicationsController < Admin::BaseController
       @publication = Publication.find(params[:id])
     end
 
+    def set_candidate
+      @candidate = PublicationCandidate.pending.find_by(id: params[:candidato]) if params[:candidato].present?
+    end
+
     def publication_params
-      params.expect(publication: [ :kind, :title, :title_en, :authors, :year, :journal, :doi, :pdf ])
+      params.expect(publication: [ :kind, :title, :title_en, :authors, :year, :journal, :doi, :pdf_url, :pdf ])
             .then { removing_attachment(it, :pdf) }
     end
 end

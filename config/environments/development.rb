@@ -55,6 +55,12 @@ Rails.application.configure do
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
 
+  # Jobs de a uno, como en producción. Acá no hay Solid Queue, así que el
+  # `limits_concurrency` de EnrichCandidateJob no aplica, y el adaptador async
+  # usaría un hilo por núcleo: la búsqueda de publicaciones saldría en ráfagas
+  # contra BICYT, que tiene firewall (CLAUDE.md, "Sincronización automática").
+  config.active_job.queue_adapter = ActiveJob::QueueAdapters::AsyncAdapter.new(min_threads: 1, max_threads: 1)
+
   # Highlight code that triggered redirect in logs.
   config.action_dispatch.verbose_redirect_logs = true
 

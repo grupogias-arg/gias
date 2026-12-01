@@ -18,6 +18,12 @@ class CrossrefTest < ActiveSupport::TestCase
     assert_equal "Arachnology", work[:journal]
   end
 
+  test "apellidos en mayúsculas" do
+    work = parse("DOI" => "10.1/x", "author" => [ { "given" => "G.", "family" => "POMPOZZI" }, { "given" => "A.", "family" => "de Villalobos" } ])
+
+    assert_equal "Pompozzi G., de Villalobos A.", work[:authors]
+  end
+
   test "autores institucionales y datos que faltan" do
     work = parse("DOI" => "10.1/x", "author" => [ { "name" => "Grupo &amp; Cía" } ], "published-online" => { "date-parts" => [ [ 2019 ] ] })
 

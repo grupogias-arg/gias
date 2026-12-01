@@ -4,6 +4,15 @@
                       crossref_publication_id_value: publication.id } do |form| %>
   <%= render "admin/shared/errors", record: publication %>
 
+  <% if @candidate %>
+    <%= hidden_field_tag :candidato, @candidate.id %>
+    <p class="mb-8 border-l-2 border-accent bg-paper-2 px-4 py-3 text-[15px]">
+      Datos traídos de <%= link_to "la ficha de CONICET", @candidate.bicyt_url, class: "text-accent hover:underline", **new_tab %>.
+      Revisalos, completá lo que falte y guardá: recién ahí aparece en el sitio.
+      <% if @candidate.missing.any? %>Falta: <strong><%= @candidate.missing.to_sentence %></strong>.<% end %>
+    </p>
+  <% end %>
+
   <%= admin_field form, :kind do %>
     <%= form.select :kind, Publication::KINDS.map { |kind| [ t("enums.publication.kind.#{kind}"), kind ] }, {}, class: "admin-input sm:w-60" %>
   <% end %>
@@ -57,7 +66,12 @@
 
       <%= form.file_field :pdf, direct_upload: true, accept: "application/pdf", class: "admin-input text-[14.5px]" %>
     <% end %>
+
+    <%= admin_field form, :pdf_url,
+                    hint: "Opcional, en vez de subir el archivo: el link a un PDF de acceso abierto, por ejemplo el de CONICET Digital. Las que llegan de CONICET lo traen solo cuando el registro es de acceso abierto. Si hay archivo subido, se muestra ese." do %>
+      <%= form.url_field :pdf_url, class: "admin-input font-mono text-[14px]", placeholder: "https://ri.conicet.gov.ar/…" %>
+    <% end %>
   </div>
 
-  <%= render "admin/shared/form_actions", form: form, cancel_path: admin_publications_path %>
+  <%= render "admin/shared/form_actions", form: form, cancel_path: @candidate ? admin_publication_candidates_path : admin_publications_path %>
 <% end %>

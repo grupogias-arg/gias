@@ -1,0 +1,123 @@
+<% content_for :title, "Encontradas en CONICET" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="lbl"><%= link_to "Publicaciones", admin_publications_path, class: "hover:text-accent" %></p>
+    <h1 class="mt-1 font-serif text-[32px] font-light leading-tight">Encontradas en CONICET</h1>
+    <p class="mt-2 max-w-[62ch] text-ink-soft">
+      Los días 1 y 15 de cada mes el sitio revisa la ficha de CONICET de cada integrante y trae acá los artículos que todavía
+      no están en Publicaciones. Ninguno aparece en el sitio hasta que alguien lo aprueba.
+    </p>
+  </div>
+  <%= button_to "Buscar publicaciones nuevas ahora", sync_admin_publication_candidates_path, class: "admin-button" %>
+</div>
+
+<%# Estado de la sincronización. No hay mails (etapa 2): el aviso vive acá. %>
+<div class="mt-8 border-l-2 <%= SyncRun.stale? || @last_run&.failed? ? "border-vino" : "border-structure" %> bg-paper-2 px-4 py-3 text-[15px]">
+  <% if @last_run.nil? %>
+    Todavía no se buscó nunca. La primera búsqueda es el próximo 1 o 15 del mes a las 4 de la mañana, o ahora con el botón de arriba.
+  <% elsif @last_run.running? %>
+    Buscando en CONICET desde hace <%= time_ago_in_words(@last_run.started_at) %>…
+  <% elsif @last_success %>
+    Última búsqueda completa: hace <%= time_ago_in_words(@last_success.finished_at) %>
+    (<%= l(@last_success.finished_at, format: "%-d/%-m/%Y, %H:%M") %>).
+  <% end %>
+
+  <% if SyncRun.stale? %>
+    <p class="mt-1 text-vino">
+      Hace más de <%= SyncRun::STALE_AFTER.in_days.to_i %> días que no se completa una búsqueda. Puede ser que CONICET
+      haya cambiado su página: avisale a quien mantiene el sitio.
+    </p>
+  <% end %>
+
+  <% if @last_run&.failed? %>
+    <details class="mt-1 text-vino">
+      <summary class="cursor-pointer">La última búsqueda tuvo problemas (<%= l(@last_run.started_at, format: "%-d/%-m, %H:%M") %>).</summary>
+      <pre class="mt-2 whitespace-pre-wrap font-mono text-[12px]"><%= @last_run.error %></pre>
+    </details>
+  <% end %>
+
+  <% if @unsynced_members.any? %>
+    <p class="mt-1 text-ink-soft">
+      No se buscan las publicaciones de <%= @unsynced_members.map(&:name).to_sentence %>: falta el link a su ficha de
+      CONICET (bicyt.conicet.gov.ar/fichas/persona/…) en <%= link_to "Equipo", admin_members_path, class: "text-accent hover:underline" %>.
+    </p>
+  <% end %>
+</div>
+
+<% complete = @pending.select(&:complete?) %>
+
+<div class="mt-10 flex flex-wrap items-end justify-between gap-4">
+  <h2 class="font-serif text-[24px] font-light">
+    Para revisar <span class="font-mono text-[13px] text-ink-soft">(<%= @pending.size %>)</span>
+  </h2>
+  <% if complete.size > 1 %>
+    <%= button_to "Aprobar las #{complete.size} que están completas", approve_complete_admin_publication_candidates_path,
+                  class: "admin-button-primary",
+                  form: { data: { turbo_confirm: "Se van a agregar #{complete.size} publicaciones al sitio. ¿Seguimos?" } } %>
+  <% end %>
+</div>
+
+<% if @pending.empty? %>
+  <p class="mt-4 text-ink-soft">No hay nada nuevo para revisar.</p>
+<% else %>
+  <p class="mt-2 max-w-[62ch] text-[14px] text-ink-soft">
+    «Completa» quiere decir que tiene DOI, revista y año. A las que les falta algo, «Aprobar» abre el formulario
+    para completarlo. «Descartar» es para lo que no va en el sitio: no se vuelve a proponer.
+  </p>
+
+  <ul class="mt-6 divide-y divide-hairline border-y border-hairline">
+    <% @pending.each do |candidate| %>
+      <li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between" id="<%= dom_id(candidate) %>">
+        <div class="min-w-0">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-soft">
+            <%= [ candidate.year, candidate.journal, ("en la ficha de #{candidate.member.name}" if candidate.member) ].compact_blank.join(" · ") %>
+          </p>
+          <p class="mt-1 font-serif text-[18px] font-light leading-snug"><%= sci_text(candidate.title) %></p>
+          <% if candidate.authors.present? %>
+            <p class="mt-0.5 text-[13.5px] text-ink-soft"><%= candidate.authors %></p>
+          <% end %>
+
+          <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.1em]">
+            <%= link_to "Ficha en CONICET", candidate.bicyt_url, class: "text-accent hover:underline", **new_tab %>
+            <% if candidate.doi.present? %>
+              <%= link_to "DOI", "https://doi.org/#{candidate.doi}", class: "text-accent hover:underline", **new_tab %>
+            <% end %>
+            <% if candidate.pdf_url.present? %>
+              <%= link_to "PDF abierto", candidate.pdf_url, class: "text-accent hover:underline", **new_tab %>
+            <% end %>
+            <% if !candidate.enriched? && candidate.enrich_error.blank? %>
+              <span class="text-ink-soft">Completando datos…</span>
+            <% elsif candidate.missing.any? %>
+              <span class="text-vino">Falta: <%= candidate.missing.to_sentence %></span>
+            <% end %>
+          </p>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-1.5">
+          <%= button_to candidate.complete? ? "Aprobar" : "Completar y aprobar", approve_admin_publication_candidate_path(candidate),
+                        class: "admin-button-primary py-1.5 text-[13.5px]" %>
+          <%= button_to "Descartar", dismiss_admin_publication_candidate_path(candidate), method: :patch,
+                        class: "admin-button py-1.5 text-[13.5px]" %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @dismissed.any? %>
+  <details class="mt-12">
+    <summary class="cursor-pointer font-serif text-[20px] font-light">
+      Descartadas <span class="font-mono text-[13px] text-ink-soft">(<%= @dismissed.size %>)</span>
+    </summary>
+    <ul class="mt-4 divide-y divide-hairline border-y border-hairline">
+      <% @dismissed.each do |candidate| %>
+        <li class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p class="min-w-0 text-[15px] text-ink-soft"><%= candidate.year %> · <%= sci_text(candidate.title) %></p>
+          <%= button_to "Volver a proponer", restore_admin_publication_candidate_path(candidate), method: :patch,
+                        class: "admin-button shrink-0 py-1.5 text-[13.5px]" %>
+        </li>
+      <% end %>
+    </ul>
+  </details>
+<% end %>

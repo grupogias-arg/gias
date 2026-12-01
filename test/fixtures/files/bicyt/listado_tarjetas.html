@@ -1,0 +1,975 @@
+
+		
+			<!-- Se muestran los listados de producciones -->
+			
+    
+   
+       
+           
+   <!-- Listado de entidades disponibles según el identificador pasado por parámetro -->
+    <div class="section-container-group">
+       <div class="section-title-container">
+            
+    
+    <span id="production">Producci&oacute;n CyT</span>
+    <a id="btn-change-display-production" class="btn-change-display">
+        
+            <span id="btn-display-tarjeta-production" class="element-hidden">
+                
+                <i class="fa fa-bars"></i>
+            </span>
+        
+            <span id="btn-display-detalle-production" class="element-hidden">
+                <i class="fa fa-th-large"></i>
+                
+            </span>
+        
+    </a>
+
+    <input type="hidden" id="input-active-list-production">
+    <script type="text/javascript" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+        (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof setBtnChangeDisplayToActiveList === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+            setBtnChangeDisplayToActiveList("production", "btn-change-display-production");
+        })();
+    </script>
+
+       </div>
+       <div class="section-content-container wrapper-list">
+            <div class="container-counting-all-entity">
+                
+                    
+                        
+                            
+    
+        
+            
+                
+    <div class="container-counting-entity-block">    
+        <div id="container-counting-entity-articles" class="container-counting-entity-info container-counting-entity-production">
+            
+    
+        <a id="btn-selected-list-articles">
+            
+                <span class="counting-entity-total">4</span>
+            
+            <span id="counting-entity-type-articles" class="overflow-ellipsis-three-line counting-entity-type">Art&iacute;culos</span>
+        </a>
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof setBtnPillAction === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                setBtnPillAction("articles", "production", "btn-selected-list-articles")
+            })();
+        </script>
+    
+
+        </div>
+    </div> 
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                
+    <div class="container-counting-entity-block">    
+        <div id="container-counting-entity-congress" class="container-counting-entity-info container-counting-entity-production">
+            
+    
+        <a id="btn-selected-list-congress">
+            
+                <span class="counting-entity-total">1</span>
+            
+            <span id="counting-entity-type-congress" class="overflow-ellipsis-three-line counting-entity-type">Trabajos en Eventos de CyT Publicados</span>
+        </a>
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof setBtnPillAction === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                setBtnPillAction("congress", "production", "btn-selected-list-congress")
+            })();
+        </script>
+    
+
+        </div>
+    </div> 
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                
+    <div class="container-counting-entity-block">    
+        <div id="container-counting-entity-thesis" class="container-counting-entity-info container-counting-entity-production">
+            
+    
+        <a id="btn-selected-list-thesis">
+            
+                <span class="counting-entity-total">1</span>
+            
+            <span id="counting-entity-type-thesis" class="overflow-ellipsis-three-line counting-entity-type">Tesis</span>
+        </a>
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof setBtnPillAction === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                setBtnPillAction("thesis", "production", "btn-selected-list-thesis")
+            })();
+        </script>
+    
+
+        </div>
+    </div> 
+
+            
+        
+    
+
+                            <div class="container-counting-border container-counting-border-production"></div>
+                        
+                    
+                
+            </div>
+            
+                
+                    
+    <!-- Si el listado es de servicios cambia la lógica a evaluar -->
+    
+        
+            
+                <div class="container-processable-production" id="container-processable-articles">
+                    
+   
+       <div>
+           
+               
+    
+   
+        
+            
+   <!--Paginador de la entidad-->
+   <div class="container-tarjeta-production element-hidden" id="container-paginated-tarjeta-articles">
+       
+    
+    
+        <div id="container-paginator-articles" class="container-paginator">   
+            <main id="paginator-content-articles" class="paginator-content">
+                <nav class="container-pagination d-horizontal-col4-multiline">
+                    <button class="pagination-button-card korner-button element-hidden" id="first-button-articles" aria-label="First page" title="First page">
+                        <span class="fa fa-caret-left"></span><span class="fa fa-caret-left"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button" id="prev-button-articles" aria-label="Previous page" title="Previous page">
+                        <span class="fa fa-caret-left"></span>
+                    </button>
+                    <div id="pagination-numbers-articles"></div>
+                    <button class="pagination-button-card korner-button" id="next-button-articles" aria-label="Next page" title="Next page">
+                        <span class="fa fa-caret-right"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button element-hidden" id="last-button-articles" aria-label="Last page" title="Last page">
+                        <span class="fa fa-caret-right"></span><span class="fa fa-caret-right"></span>
+                    </button>
+                </nav>
+            </main>
+            
+        </div> 
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof buildComplexPaginatorByKey === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Se evalua si la función esta definida antes de correr la paginación
+                buildComplexPaginatorByKey("articles", "production", "card", false, false, false, "d-horizontal-col4-multiline");
+            })();
+        </script>
+    
+
+
+
+       <div class="row" id="paginated-list-articles">
+           
+               <div class="item-align-left container-list-cards pagination-schema-articles" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-body-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/12487972" class="link-entidad-general link-title overflow-ellipsis-six-line">Descripción del comportamiento sexual y construcción de la ooteca de la araña Catumiri sp. (Theraphosidae) de Argentina</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Art&iacute;culo</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>                        
+                            
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/21413">FERRETTI, Nelson Edgardo. </a>                        
+                            
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="card-category-title">Editorial</span>
+                        <span class="overflow-ellipsis-four-line display-inline card-category-text-italic">Sociedad Zoológica del Uruguay</span>
+                    </div>
+                               
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    <span>2025</span>
+					
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+               <div class="item-align-left container-list-cards pagination-schema-articles" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-body-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/12245902" class="link-entidad-general link-title overflow-ellipsis-six-line">Abundance, Coexistence and Behavioral Interactions Among Juveniles of Two Sympatric Tarantulas from Argentina</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Art&iacute;culo</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>                        
+                            
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="card-category-title">Editorial</span>
+                        <span class="overflow-ellipsis-four-line display-inline card-category-text-italic">AMER ARACHNOLOGICAL SOC</span>
+                    </div>
+                               
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    <span>2024</span>
+					
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+               <div class="item-align-left container-list-cards pagination-schema-articles" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-body-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/12041949" class="link-entidad-general link-title overflow-ellipsis-six-line">A new species of Thrixopelma (Araneae: Theraphosidae: Theraphosinae) from southern Peru</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Art&iacute;culo</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>                        
+                            
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Chaparro, Juan C.. </span>
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Ochoa, José A.. </span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/21413">FERRETTI, Nelson Edgardo. </a>                        
+                            
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">West, Rick. </span>
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="card-category-title">Editorial</span>
+                        <span class="overflow-ellipsis-four-line display-inline card-category-text-italic">TAYLOR & FRANCIS LTD</span>
+                    </div>
+                               
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    <span>2024</span>
+					
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+               <div class="item-align-left container-list-cards pagination-schema-articles" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-body-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/11897565" class="link-entidad-general link-title overflow-ellipsis-six-line">Description of the female of Actinopus balcarce Ríos-Tamayo & Goloboff, 2018 (Araneae, Actinopodidae), with comments on its natural history</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Art&iacute;culo</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>                        
+                            
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Nelson Ferretti. </span>
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="card-category-title">Editorial</span>
+                        <span class="overflow-ellipsis-four-line display-inline card-category-text-italic">Dr Ehsan Rakhshani (Editor-in-Chief)</span>
+                    </div>
+                               
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    <span>2023</span>
+					
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+       </div>
+   </div>
+
+        
+            
+   <!--Colapsable de la entidad-->
+   <div id="container-paginated-detalle-articles" class="container-detalle-production element-hidden">
+       
+    <div class="container-paginated-detalle">
+          
+    <div class="container-no-paginator">
+        
+            
+                
+		<p class="block-link-entity" search-container-field="searchNode">
+			<a target="_blank" class="link-entidad-general link-title"
+			href="/fichas/produccion/12487972">Descripción del comportamiento sexual y construcción de la ooteca de la araña Catumiri sp. (Theraphosidae) de Argentina</a>
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+					
+					<span class="person-separator">.</span>	
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/21413">FERRETTI, Nelson Edgardo</a>
+					
+					<span class="person-separator">.</span>	
+			
+			
+				<span>( </span>
+				<span>Sociedad Zoológica del Uruguay</span>
+				<span>, </span>
+				<span>2025</span>
+				<span> - </span>
+				<span>3</span>
+				
+					<span>.</span>
+					<span>ISSN 0255-4402</span>
+					
+				
+				<span> ) </span>
+			
+		</p>
+	
+            
+        
+            
+                
+		<p class="block-link-entity" search-container-field="searchNode">
+			<a target="_blank" class="link-entidad-general link-title"
+			href="/fichas/produccion/12245902">Abundance, Coexistence and Behavioral Interactions Among Juveniles of Two Sympatric Tarantulas from Argentina</a>
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+					
+					<span class="person-separator">.</span>	
+			
+			
+				<span>( </span>
+				<span>AMER ARACHNOLOGICAL SOC</span>
+				<span>, </span>
+				<span>2024</span>
+				<span> - </span>
+				<span>8</span>
+				
+				<span> ) </span>
+			
+		</p>
+	
+            
+        
+            
+                
+		<p class="block-link-entity" search-container-field="searchNode">
+			<a target="_blank" class="link-entidad-general link-title"
+			href="/fichas/produccion/12041949">A new species of Thrixopelma (Araneae: Theraphosidae: Theraphosinae) from southern Peru</a>
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+					
+					<span class="person-separator">.</span>	
+			
+				
+					<span>Chaparro, Juan C.</span>
+					<span class="person-separator">.</span>	
+			
+				
+					<span>Ochoa, José A.</span>
+					<span class="person-separator">.</span>	
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/21413">FERRETTI, Nelson Edgardo</a>
+					
+					<span class="person-separator">.</span>	
+			
+				
+					<span>West, Rick</span>
+					<span class="person-separator">.</span>	
+			
+			
+				<span>( </span>
+				<span>TAYLOR & FRANCIS LTD</span>
+				<span>, </span>
+				<span>2024</span>
+				<span> - </span>
+				<span>4</span>
+				
+				<span> ) </span>
+			
+		</p>
+	
+            
+        
+            
+                
+		<p class="block-link-entity" search-container-field="searchNode">
+			<a target="_blank" class="link-entidad-general link-title"
+			href="/fichas/produccion/11897565">Description of the female of Actinopus balcarce Ríos-Tamayo & Goloboff, 2018 (Araneae, Actinopodidae), with comments on its natural history</a>
+			
+				<a target="_blank" class="link-person"
+					href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+					
+					<span class="person-separator">.</span>	
+			
+				
+					<span>Nelson Ferretti</span>
+					<span class="person-separator">.</span>	
+			
+			
+				<span>( </span>
+				<span>Dr Ehsan Rakhshani (Editor-in-Chief)</span>
+				<span>, </span>
+				<span>2023</span>
+				<span> - </span>
+				<span>10</span>
+				
+				<span> ) </span>
+			
+		</p>
+	
+            
+        
+        <div class="collapse" id="collapse-articles">
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        </div>
+        
+    
+    
+
+    </div>
+
+        
+    </div>
+
+   </div>
+
+        
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof checkActiveList === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Evalua si se trata del listado activo
+                checkActiveList("articles", "production", [{"nombre":"tarjeta","orden":"1"},{"nombre":"detalle","orden":"2"}]);
+            })();       
+        </script>
+   
+
+
+           
+           
+       </div>
+   
+
+                </div>
+            
+        
+            
+        
+            
+        
+            
+                <div class="container-processable-production" id="container-processable-congress">
+                    
+   
+       <div>
+           
+               
+    
+   
+        
+            
+   <!--Paginador de la entidad-->
+   <div class="container-tarjeta-production element-hidden" id="container-paginated-tarjeta-congress">
+       
+    
+    
+        <div id="container-paginator-congress" class="container-paginator">   
+            <main id="paginator-content-congress" class="paginator-content">
+                <nav class="container-pagination d-horizontal-col4-multiline">
+                    <button class="pagination-button-card korner-button element-hidden" id="first-button-congress" aria-label="First page" title="First page">
+                        <span class="fa fa-caret-left"></span><span class="fa fa-caret-left"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button" id="prev-button-congress" aria-label="Previous page" title="Previous page">
+                        <span class="fa fa-caret-left"></span>
+                    </button>
+                    <div id="pagination-numbers-congress"></div>
+                    <button class="pagination-button-card korner-button" id="next-button-congress" aria-label="Next page" title="Next page">
+                        <span class="fa fa-caret-right"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button element-hidden" id="last-button-congress" aria-label="Last page" title="Last page">
+                        <span class="fa fa-caret-right"></span><span class="fa fa-caret-right"></span>
+                    </button>
+                </nav>
+            </main>
+            
+        </div> 
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof buildComplexPaginatorByKey === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Se evalua si la función esta definida antes de correr la paginación
+                buildComplexPaginatorByKey("congress", "production", "card", false, false, false, "d-horizontal-col4-multiline");
+            })();
+        </script>
+    
+
+
+
+       <div class="row" id="paginated-list-congress">
+           
+               <div class="item-align-left container-list-cards pagination-schema-congress" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-body-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/11897589" class="link-entidad-general link-title overflow-ellipsis-six-line">Libro de Resúmenes de las III Jornadas Argentinas de Aracnología - Interacciones intra e interespecíficas de juveniles de dos especies de tarántulas simpátricas de Sierra de la Ventana (Buenos Aires, Argentina)</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Congreso</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Aguirre Morales Agustina. </span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>                        
+                            
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Signorotto Fiorella. </span>
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Guerra Carolina. </span>
+                    
+                        
+                            <span class="no-link-entidad card-category-text-hl">Ferretti Nelson. </span>
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="card-category-title">Editorial</span>
+                        <span class="overflow-ellipsis-four-line display-inline card-category-text-italic">GIAS</span>
+                    </div>
+                               
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    <span>2024</span>
+					
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+       </div>
+   </div>
+
+        
+            
+   <!--Colapsable de la entidad-->
+   <div id="container-paginated-detalle-congress" class="container-detalle-production element-hidden">
+       
+    <div class="container-paginated-detalle">
+          
+    <div class="container-no-paginator">
+        
+            
+                
+	<p class="block-link-entity" search-container-field="searchNode">
+		
+			
+			<span>Aguirre Morales Agustina</span>
+			<span class="person-separator">.</span>
+		
+			<a target="_blank" class="link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+			
+			<span class="person-separator">.</span>
+		
+			
+			<span>Signorotto Fiorella</span>
+			<span class="person-separator">.</span>
+		
+			
+			<span>Guerra Carolina</span>
+			<span class="person-separator">.</span>
+		
+			
+			<span>Ferretti Nelson</span>
+			<span class="person-separator">.</span>
+		
+		<span> (2024). </span>
+		<a target="_blank" class="link-entidad-general link-title"
+			href="/fichas/produccion/11897589">Libro de Resúmenes de las III Jornadas Argentinas de Aracnología - Interacciones intra e interespecíficas de juveniles de dos especies de tarántulas simpátricas de Sierra de la Ventana (Buenos Aires, Argentina). </a>
+		<span>En: </span>
+		<span class="font-italic">III Jornadas Argentinas de Aracnología.</span>
+		<span> Bahía Blanca</span>
+		<span>: GIAS.</span>
+		
+		
+	</p>
+
+            
+        
+        <div class="collapse" id="collapse-congress">
+            
+                
+            
+        </div>
+        
+    
+    
+
+    </div>
+
+        
+    </div>
+
+   </div>
+
+        
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof checkActiveList === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Evalua si se trata del listado activo
+                checkActiveList("congress", "production", [{"nombre":"tarjeta","orden":"1"},{"nombre":"detalle","orden":"2"}]);
+            })();       
+        </script>
+   
+
+
+           
+           
+       </div>
+   
+
+                </div>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+                <div class="container-processable-production" id="container-processable-thesis">
+                    
+   
+       <div>
+           
+               
+    
+   
+        
+            
+   <!--Paginador de la entidad-->
+   <div class="container-tarjeta-production element-hidden" id="container-paginated-tarjeta-thesis">
+       
+    
+    
+        <div id="container-paginator-thesis" class="container-paginator">   
+            <main id="paginator-content-thesis" class="paginator-content">
+                <nav class="container-pagination d-horizontal-col4-multiline">
+                    <button class="pagination-button-card korner-button element-hidden" id="first-button-thesis" aria-label="First page" title="First page">
+                        <span class="fa fa-caret-left"></span><span class="fa fa-caret-left"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button" id="prev-button-thesis" aria-label="Previous page" title="Previous page">
+                        <span class="fa fa-caret-left"></span>
+                    </button>
+                    <div id="pagination-numbers-thesis"></div>
+                    <button class="pagination-button-card korner-button" id="next-button-thesis" aria-label="Next page" title="Next page">
+                        <span class="fa fa-caret-right"></span>
+                    </button>
+                    <button class="pagination-button-card korner-button element-hidden" id="last-button-thesis" aria-label="Last page" title="Last page">
+                        <span class="fa fa-caret-right"></span><span class="fa fa-caret-right"></span>
+                    </button>
+                </nav>
+            </main>
+            
+        </div> 
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof buildComplexPaginatorByKey === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Se evalua si la función esta definida antes de correr la paginación
+                buildComplexPaginatorByKey("thesis", "production", "card", false, false, false, "d-horizontal-col4-multiline");
+            })();
+        </script>
+    
+
+
+
+       <div class="row" id="paginated-list-thesis">
+           
+               <div class="item-align-left container-list-cards pagination-schema-thesis" display="block">
+                   
+	<div class="card mb-3 zoom" container-type="card">
+		<div class="card-header card-header-production">
+            <img class="card-header-img" src="/fichas/content/images/icons-fichas/production.svg?v=1.2.12"/>
+        </div>		
+		<div class="card-body card-atributos_componente.tipo_ficha-production card-body-personal-production" search-container-field="searchNode">
+            <div class="top-container-entidad">	
+                <a target="_blank" href="/fichas/produccion/12487767" class="link-entidad-general link-title overflow-ellipsis-six-line">Descripción y biología de una nueva especie de tarántula del género Catumiri (Araneae: Theraphosidae) de las sierras de Balcarce, Buenos Aires, Argentina</a>
+                
+                    
+                    <span class="text-production-type text-legend-type overflow-ellipsis-one-line">Tesis</span>
+                
+                <div class="overflow-ellipsis-four-line mt-2 small-letter">
+                    <span class="card-category-title">Autor&iacute;a</span>
+                    
+                        
+                            <a target="_blank" class="card-category-text-hl link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé. </a>
+                        
+                        
+                                    
+                </div>
+                
+                    <div class="small-letter mt-2">
+                        <span class="overflow-ellipsis-two-line display-inline card-category-text-italic">Licenaciado en Ciencias Biológicas. </span>
+                        
+                    </div>
+                
+            </div>
+            <div class="bottom-container-entidad">
+                <p class="small-letter">
+                    
+					<span>30/04/2025</span>
+                </p>
+            </div>
+		</div>
+	</div>
+
+               </div>
+           
+       </div>
+   </div>
+
+        
+            
+   <!--Colapsable de la entidad-->
+   <div id="container-paginated-detalle-thesis" class="container-detalle-production element-hidden">
+       
+    <div class="container-paginated-detalle">
+          
+    <div class="container-no-paginator">
+        
+            
+                
+	<p class="block-link-entity" search-container-field="searchNode">
+		
+			<a target="_blank" class="link-person" href="/fichas/persona/477881">MILLENPEIER, Micaela Irupé</a>
+			
+			<span class="person-separator">.</span>
+		
+		<a target="_blank" class="link-entidad-general link-title font-italic"
+			href="/fichas/produccion/12487767">Descripción y biología de una nueva especie de tarántula del género Catumiri (Araneae: Theraphosidae) de las sierras de Balcarce, Buenos Aires, Argentina. </a>
+		<span> Licenaciado en Ciencias Biológicas.</span>
+		
+		<span class="small-letter"> (2025-04-30) </span>
+	</p>
+
+            
+        
+        <div class="collapse" id="collapse-thesis">
+            
+                
+            
+        </div>
+        
+    
+    
+
+    </div>
+
+        
+    </div>
+
+   </div>
+
+        
+        <script async type="text/javascript" defer="defer" nonce="0E7Xc0AHNeepejuuUgj8OGrh+Lvxcaa5YOoR2YNkV+4665Oevs+OU2CsKbdhOQ7n9rD0S2xWJOJAYLbBwEqjuw==">
+            (async() => {
+                while(!window.hasOwnProperty("jQuery") || typeof checkActiveList === 'undefined') {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                // Evalua si se trata del listado activo
+                checkActiveList("thesis", "production", [{"nombre":"tarjeta","orden":"1"},{"nombre":"detalle","orden":"2"}]);
+            })();       
+        </script>
+   
+
+
+           
+           
+       </div>
+   
+
+                </div>
+            
+        
+    
+
+                
+               
+       </div>
+    </div>
+
+       
+   
+
+		
+			<!-- Se muestran los contadores por producción -->
+			
+    <div class="section-container-group">
+       <div class="section-title-container"></div>
+       <div class="section-content-container">
+            <div id="section-grafico" class="mobile-hidden">
+                <span class="section-subtitle-ficha">&Uacute;ltimos 10 a&ntilde;os</span>
+                <div class="pane-content">
+                    <input type="hidden" id="grafico_lineas_url" value="/fichas/persona/graficoLineas" />
+                    <div id="grafico_lineas" class="row">
+                        <div id="grafico_contenedor" class="col-lg-8 col-lm-12"></div>
+                        <div id="grafico_leyenda" class="col-lg-4 col-lm-12"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+			 
+    
+
+		
+	

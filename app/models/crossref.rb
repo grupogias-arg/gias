@@ -11,6 +11,11 @@ require "net/http"
 #   # => { title: "The identity of…", authors: "Nicoletta M., Ferretti N.",
 #   #      year: 2024, journal: "Arachnology", doi: "10.13156/arac.2024.19.7.973" }
 #
+# La sincronización de BICYT usa además la búsqueda por título, para los
+# trabajos que no traen DOI:
+#
+#   Crossref.search(title: "The identity of…", year: 2024)  # => igual que work, o nil
+#
 # Devuelve nil si el DOI no existe en Crossref. Si Crossref no responde, levanta
 # Crossref::Error: quien llama decide si avisa o reintenta.
 class Crossref
@@ -30,23 +35,34 @@ class Crossref
       raise Error, "Respuesta inesperada de Crossref: #{error.message}"
     end
 
+    # Busca por título y año. Solo acepta el primer resultado si el título
+    # coincide entero (sin contar mayúsculas, acentos ni puntuación) y el año
+    # difiere a lo sumo en uno (online contra impreso): un DOI equivocado es
+    # peor que ninguno, porque se publicaría un link a otro paper.
+    def search(title:, year: nil)
+      query = { "query.bibliographic" => title, "rows" => 3, "select" => "DOI,title,author,issued,published-print,published-online,container-title" }
+      response = get("/works?#{URI.encode_www_form(query)}", timeout: PoliteHttp::TIMEOUT)
+      raise Error, "Crossref respondió #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+      JSON.parse(response.body).dig("message", "items").to_a.map { parse(it) }.find do |work|
+        same_title?(work[:title], title) && (year.nil? || work[:year].nil? || (work[:year] - year).abs <= 1)
+      end
+    rescue JSON::ParserError => error
+      raise Error, "Respuesta inesperada de Crossref: #{error.message}"
+    end
+
     private
-      def get(path)
-        uri = URI(BASE_URL + path)
-
-        Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: TIMEOUT, read_timeout: TIMEOUT) do |http|
-          http.get(uri.request_uri, "User-Agent" => user_agent, "Accept" => "application/json")
-        end
-      rescue Net::OpenTimeout, Net::ReadTimeout, SocketError, SystemCallError, OpenSSL::SSL::SSLError => error
-        raise Error, "No se pudo conectar con Crossref: #{error.message}"
+      def get(path, timeout: TIMEOUT)
+        PoliteHttp.get(BASE_URL + path, error: Error, timeout:, accept: "application/json")
       end
 
-      # Crossref pide un mail de contacto en el User-Agent ("polite pool"): con
-      # eso atiende más rápido y avisa ahí si algo anda mal. Va el del grupo.
-      def user_agent
-        mail = Rails.application.config.site[:email]
-        [ "GIAS/1.0 (https://gias.com.ar", (" mailto:#{mail}" if mail), ")" ].join
+      def same_title?(a, b)
+        return false if a.blank? || b.blank?
+
+        comparable(a) == comparable(b)
       end
+
+      def comparable(text) = I18n.transliterate(text).downcase.gsub(/[^a-z0-9]+/, "")
 
       def parse(message)
         {
@@ -73,7 +89,7 @@ class Crossref
           next clean(author["name"]) if author["family"].blank?
 
           initials = author["given"].to_s.split(/[\s.]+/).compact_blank.map { |given| "#{given[0]}." }.join
-          [ clean(author["family"]), initials.presence ].compact.join(" ")
+          [ Titlecase.from_caps(clean(author["family"])), initials.presence ].compact.join(" ")
         end
 
         names.compact_blank.join(", ").presence

@@ -22,4 +22,19 @@ class Member < ApplicationRecord
   validates :position, numericality: { only_integer: true }
 
   scope :ordered, -> { order(:position, :name) }
+  scope :synced, -> { where.not(bicyt_id: nil) }
+
+  has_many :publication_candidates, dependent: :nullify
+
+  # El bicyt_id es la llave de la sincronización de publicaciones. Sale del
+  # link a la ficha de CONICET que ya se carga en el formulario, así nadie
+  # tiene que tipear un número: bicyt.conicet.gov.ar/fichas/persona/<bicyt_id>.
+  # La ficha también tiene la forma /fichas/p/<nombre>, sin número: con esa, la
+  # persona queda afuera de la sincronización.
+  before_validation :set_bicyt_id_from_conicet_url, if: :conicet_url_changed?
+
+  private
+    def set_bicyt_id_from_conicet_url
+      self.bicyt_id = conicet_url.to_s[%r{bicyt\.conicet\.gov\.ar/fichas/persona/(\d+)}, 1]&.to_i
+    end
 end

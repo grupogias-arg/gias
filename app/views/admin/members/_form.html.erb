@@ -41,7 +41,7 @@
     <% end %>
 
     <%= admin_field form, :conicet_url,
-                    hint: "Opcional. Es la ficha pública de CONICET: bicyt.conicet.gov.ar/fichas/persona/… Copiá el link completo, con https://." do %>
+                    hint: "Es la ficha pública de CONICET: bicyt.conicet.gov.ar/fichas/persona/… Copiá el link completo, con https://. Con este link el sitio busca solo sus publicaciones nuevas; sin él, hay que cargarlas a mano." do %>
       <%= form.url_field :conicet_url, class: "admin-input", placeholder: "https://bicyt.conicet.gov.ar/fichas/persona/…" %>
     <% end %>
 

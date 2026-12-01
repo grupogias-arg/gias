@@ -4,6 +4,21 @@
            intro: "Artículos científicos y de divulgación, del más nuevo al más viejo.",
            new_label: "Agregar publicación", new_path: new_admin_publication_path, site_path: publications_path %>
 
+<%# La sincronización con BICYT deja acá lo que encontró, para aprobar. %>
+<div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-l-2 <%= SyncRun.stale? || @pending_count.positive? ? "border-accent" : "border-structure" %> bg-paper-2 px-4 py-3 text-[15px]">
+  <p>
+    <% if @pending_count.positive? %>
+      Hay <strong><%= @pending_count %></strong> <%= @pending_count == 1 ? "publicación encontrada" : "publicaciones encontradas" %> en CONICET para revisar.
+    <% else %>
+      Las publicaciones nuevas se buscan solas en CONICET dos veces por mes.
+    <% end %>
+    <% if SyncRun.stale? %>
+      <span class="text-vino">Hace más de <%= SyncRun::STALE_AFTER.in_days.to_i %> días que la búsqueda no funciona.</span>
+    <% end %>
+  </p>
+  <%= link_to @pending_count.positive? ? "Revisar" : "Ver", admin_publication_candidates_path, class: "admin-button py-1.5 text-[13.5px]" %>
+</div>
+
 <% if @publications.empty? %>
   <p class="mt-10 text-ink-soft">Todavía no hay publicaciones. Empezá con «Agregar publicación».</p>
 <% else %>
@@ -13,7 +28,8 @@
         <div class="min-w-0">
           <p class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-soft">
             <%= [ enum_label(publication, :kind), publication.year, publication.journal ].compact_blank.join(" · ") %>
-            <% if publication.pdf.attached? %>· con PDF<% end %>
+            <% if publication.pdf.attached? || publication.pdf_url.present? %>· con PDF<% end %>
+            <% if publication.from_bicyt? %>· de CONICET<% end %>
           </p>
           <%= link_to publication.title, edit_admin_publication_path(publication),
                       class: "mt-1 block font-serif text-[18px] font-light leading-snug hover:text-accent" %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_140003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -103,6 +103,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.string "sede"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "bicyt_id"
+    t.index ["bicyt_id"], name: "index_members_on_bicyt_id", unique: true
     t.index ["position"], name: "index_members_on_position"
   end
 
@@ -149,6 +151,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.index ["year_start"], name: "index_projects_on_year_start"
   end
 
+  create_table "publication_candidates", force: :cascade do |t|
+    t.integer "bicyt_id", null: false
+    t.bigint "member_id"
+    t.bigint "publication_id"
+    t.string "status", default: "pending", null: false
+    t.string "title", null: false
+    t.string "authors"
+    t.integer "year"
+    t.integer "month"
+    t.string "journal"
+    t.string "publisher"
+    t.string "handle"
+    t.string "doi"
+    t.string "pdf_url"
+    t.datetime "enriched_at"
+    t.string "enrich_error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bicyt_id"], name: "index_publication_candidates_on_bicyt_id", unique: true
+    t.index ["member_id"], name: "index_publication_candidates_on_member_id"
+    t.index ["publication_id"], name: "index_publication_candidates_on_publication_id"
+    t.index ["status"], name: "index_publication_candidates_on_status"
+  end
+
   create_table "publications", force: :cascade do |t|
     t.string "title", null: false
     t.string "title_en"
@@ -159,6 +185,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.string "kind", default: "cientifica", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "bicyt_id"
+    t.string "source", default: "manual", null: false
+    t.string "pdf_url"
+    t.index ["bicyt_id"], name: "index_publications_on_bicyt_id", unique: true
     t.index ["doi"], name: "index_publications_on_doi", unique: true
     t.index ["kind"], name: "index_publications_on_kind"
     t.index ["year"], name: "index_publications_on_year"
@@ -173,6 +203,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "sync_runs", force: :cascade do |t|
+    t.string "status", default: "running", null: false
+    t.datetime "started_at", null: false
+    t.datetime "finished_at"
+    t.integer "found_count", default: 0, null: false
+    t.jsonb "counts", default: {}, null: false
+    t.text "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status", "finished_at"], name: "index_sync_runs_on_status_and_finished_at"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
     t.string "email_address", null: false
@@ -185,5 +227,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "campaign_locations", "campaigns"
+  add_foreign_key "publication_candidates", "members", on_delete: :nullify
+  add_foreign_key "publication_candidates", "publications", on_delete: :nullify
   add_foreign_key "sessions", "users"
 end

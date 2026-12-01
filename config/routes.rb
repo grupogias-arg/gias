@@ -23,6 +23,19 @@ Rails.application.routes.draw do
     resources :members, path: "equipo", except: :show, path_names: edit_paths do
       patch :move, on: :member, path: "mover"
     end
+    # Lo que encontró la sincronización con BICYT, para aprobar o descartar.
+    # Va antes de `publications` para que "encontradas" no se lea como un id.
+    resources :publication_candidates, path: "publicaciones/encontradas", only: :index do
+      member do
+        post :approve, path: "aprobar"
+        patch :dismiss, path: "descartar"
+        patch :restore, path: "recuperar"
+      end
+      collection do
+        post :sync, path: "buscar"
+        post :approve_complete, path: "aprobar-completas"
+      end
+    end
     resources :publications, path: "publicaciones", except: :show, path_names: { new: "nueva", edit: "editar" } do
       # Botón "Traer datos" del formulario: título, autores, año y revista por DOI.
       get :crossref, on: :collection

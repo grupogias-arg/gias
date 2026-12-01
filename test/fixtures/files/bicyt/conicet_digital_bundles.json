@@ -1,0 +1,511 @@
+{
+  "_embedded" : {
+    "bundles" : [ {
+      "uuid" : "a0378627-5209-4abd-8aa7-fda1696bce50",
+      "name" : "SWORD",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "SWORD",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/a0378627-5209-4abd-8aa7-fda1696bce50/item"
+        },
+        "bitstreams" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/a0378627-5209-4abd-8aa7-fda1696bce50/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/a0378627-5209-4abd-8aa7-fda1696bce50/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/a0378627-5209-4abd-8aa7-fda1696bce50"
+        }
+      },
+      "_embedded" : {
+        "bitstreams" : {
+          "_embedded" : {
+            "bitstreams" : [ {
+              "id" : "50ecbffb-0729-4b2b-be20-ef3dbf6ea467",
+              "uuid" : "50ecbffb-0729-4b2b-be20-ef3dbf6ea467",
+              "name" : "sword-2026-05-19T09:19:13.original.xml",
+              "handle" : null,
+              "metadata" : {
+                "dc.description" : [ {
+                  "value" : "Original SWORD entry document",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "sword-2026-05-19T09:19:13.original.xml",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "SWORD",
+              "sizeBytes" : 5693,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "cf5ed43a18d81e45f8df4446500bd357"
+              },
+              "sequenceId" : 1,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/50ecbffb-0729-4b2b-be20-ef3dbf6ea467"
+                }
+              }
+            }, {
+              "id" : "1c41324a-0a9a-4fa8-ad13-ff7290de6d38",
+              "uuid" : "1c41324a-0a9a-4fa8-ad13-ff7290de6d38",
+              "name" : "sword-2026-05-19T09:19:14.original.xml",
+              "handle" : null,
+              "metadata" : {
+                "dc.description" : [ {
+                  "value" : "Original SWORD entry document",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "sword-2026-05-19T09:19:14.original.xml",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "SWORD",
+              "sizeBytes" : 257,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "dd207b385dd53508a7159ed087e28696"
+              },
+              "sequenceId" : 3,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/1c41324a-0a9a-4fa8-ad13-ff7290de6d38"
+                }
+              }
+            }, {
+              "id" : "a5a75fc9-23eb-4850-9fc0-951d3080dad9",
+              "uuid" : "a5a75fc9-23eb-4850-9fc0-951d3080dad9",
+              "name" : "2026_Beratz_et_al__-_Zoosystema.pdf",
+              "handle" : null,
+              "metadata" : {
+                "dc.description" : [ {
+                  "value" : "Original SWORD deposit file",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "2026_Beratz_et_al__-_Zoosystema.pdf",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "SWORD",
+              "sizeBytes" : 9508599,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "a712923181b4eb8da46241deba6aa669"
+              },
+              "sequenceId" : 4,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/a5a75fc9-23eb-4850-9fc0-951d3080dad9"
+                }
+              }
+            } ]
+          },
+          "page" : {
+            "number" : 0,
+            "size" : 20,
+            "totalPages" : 1,
+            "totalElements" : 3
+          },
+          "_links" : {
+            "self" : {
+              "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/a0378627-5209-4abd-8aa7-fda1696bce50/bitstreams"
+            }
+          }
+        }
+      }
+    }, {
+      "uuid" : "7dac8a28-837c-44ad-bade-986085acc130",
+      "name" : "ORIGINAL",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "ORIGINAL",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 1
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/7dac8a28-837c-44ad-bade-986085acc130/item"
+        },
+        "bitstreams" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/7dac8a28-837c-44ad-bade-986085acc130/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/7dac8a28-837c-44ad-bade-986085acc130/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/7dac8a28-837c-44ad-bade-986085acc130"
+        }
+      },
+      "_embedded" : {
+        "bitstreams" : {
+          "_embedded" : {
+            "bitstreams" : [ {
+              "id" : "b814851e-9e33-4c2a-8977-cdf04595245a",
+              "uuid" : "b814851e-9e33-4c2a-8977-cdf04595245a",
+              "name" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf",
+              "handle" : null,
+              "metadata" : {
+                "dc.title" : [ {
+                  "value" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "ORIGINAL",
+              "sizeBytes" : 9508599,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "a712923181b4eb8da46241deba6aa669"
+              },
+              "sequenceId" : 2,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/b814851e-9e33-4c2a-8977-cdf04595245a"
+                }
+              }
+            } ]
+          },
+          "page" : {
+            "number" : 0,
+            "size" : 20,
+            "totalPages" : 1,
+            "totalElements" : 1
+          },
+          "_links" : {
+            "self" : {
+              "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/7dac8a28-837c-44ad-bade-986085acc130/bitstreams"
+            }
+          }
+        }
+      }
+    }, {
+      "uuid" : "14c3afb3-f1ca-434f-8908-46820b95379a",
+      "name" : "THUMBNAIL",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "THUMBNAIL",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 1
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/14c3afb3-f1ca-434f-8908-46820b95379a/item"
+        },
+        "bitstreams" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/14c3afb3-f1ca-434f-8908-46820b95379a/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/14c3afb3-f1ca-434f-8908-46820b95379a/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/14c3afb3-f1ca-434f-8908-46820b95379a"
+        }
+      },
+      "_embedded" : {
+        "bitstreams" : {
+          "_embedded" : {
+            "bitstreams" : [ {
+              "id" : "56c9f750-691e-40f1-87a8-88624c60772f",
+              "uuid" : "56c9f750-691e-40f1-87a8-88624c60772f",
+              "name" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf.jpg",
+              "handle" : null,
+              "metadata" : {
+                "dc.description" : [ {
+                  "value" : "Conicet thumb",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.source" : [ {
+                  "value" : "Written by FormatFilter org.dspace.app.mediafilter.PDFConicetFilter on 2026-07-22T15:32:45Z (GMT).",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf.jpg",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "THUMBNAIL",
+              "sizeBytes" : 101276,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "58b8fe9fb3d42b54faac82d8bfd83874"
+              },
+              "sequenceId" : -1,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/56c9f750-691e-40f1-87a8-88624c60772f"
+                }
+              }
+            } ]
+          },
+          "page" : {
+            "number" : 0,
+            "size" : 20,
+            "totalPages" : 1,
+            "totalElements" : 1
+          },
+          "_links" : {
+            "self" : {
+              "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/14c3afb3-f1ca-434f-8908-46820b95379a/bitstreams"
+            }
+          }
+        }
+      }
+    }, {
+      "uuid" : "78d4f0ad-51ba-49fd-852d-f0c1406b8f14",
+      "name" : "THUMBNAIL",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "THUMBNAIL",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 1
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/78d4f0ad-51ba-49fd-852d-f0c1406b8f14/item"
+        },
+        "bitstreams" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/78d4f0ad-51ba-49fd-852d-f0c1406b8f14/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/78d4f0ad-51ba-49fd-852d-f0c1406b8f14/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/78d4f0ad-51ba-49fd-852d-f0c1406b8f14"
+        }
+      },
+      "_embedded" : {
+        "bitstreams" : {
+          "_embedded" : {
+            "bitstreams" : [ {
+              "id" : "927523ae-9038-42d9-a89a-faceaaab207e",
+              "uuid" : "927523ae-9038-42d9-a89a-faceaaab207e",
+              "name" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf.jpg",
+              "handle" : null,
+              "metadata" : {
+                "dc.description" : [ {
+                  "value" : "Conicet thumb",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.source" : [ {
+                  "value" : "Written by FormatFilter org.dspace.app.mediafilter.PDFConicetFilter on 2026-07-22T15:32:46Z (GMT).",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "CONICET_Digital_Nro.2dbc3d5c-7399-48a0-85a4-f7f2216697d4_B.pdf.jpg",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "bundleName" : "THUMBNAIL",
+              "sizeBytes" : 101276,
+              "checkSum" : {
+                "checkSumAlgorithm" : "MD5",
+                "value" : "58b8fe9fb3d42b54faac82d8bfd83874"
+              },
+              "sequenceId" : -1,
+              "type" : "bitstream",
+              "uniqueType" : "core.bitstream",
+              "_links" : {
+                "content" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e/content"
+                },
+                "bundle" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e/bundle"
+                },
+                "accessStatus" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e/accessStatus"
+                },
+                "format" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e/format"
+                },
+                "thumbnail" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ri.conicet.gov.ar/server/api/core/bitstreams/927523ae-9038-42d9-a89a-faceaaab207e"
+                }
+              }
+            } ]
+          },
+          "page" : {
+            "number" : 0,
+            "size" : 20,
+            "totalPages" : 1,
+            "totalElements" : 1
+          },
+          "_links" : {
+            "self" : {
+              "href" : "https://ri.conicet.gov.ar/server/api/core/bundles/78d4f0ad-51ba-49fd-852d-f0c1406b8f14/bitstreams"
+            }
+          }
+        }
+      }
+    } ]
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalPages" : 1,
+    "totalElements" : 4
+  },
+  "_links" : {
+    "self" : {
+      "href" : "https://ri.conicet.gov.ar/server/api/core/items/2dbc3d5c-7399-48a0-85a4-f7f2216697d4/bundles?embed=bitstreams"
+    }
+  }
+}
