@@ -111,7 +111,10 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
     `/fichas/p/<nombre>` (sin número) la persona queda afuera, y el panel lo avisa.
   - Un artículo en coautoría aparece en la ficha de cada autor **con el mismo
     ID de producción**: se propone una sola vez. En diciembre de 2026 eran 135
-    artículos distintos entre los 7.
+    artículos distintos entre los 7. **Pero no siempre**: 12 venían con otro
+    ID en la ficha de otro coautor. Esos se reconocen por el DOI: al aprobar,
+    si el DOI ya está en el sitio, el candidato se vincula a esa publicación
+    en vez de duplicarla.
 - **CONICET Digital** (`ri.conicet.gov.ar/handle/<handle>`): 92 de los 107
   artículos de Ferretti tienen handle. **En 2026 pasó a DSpace 7**: la página
   del ítem es una app de JavaScript sin metadatos en el HTML. `ConicetDigital`

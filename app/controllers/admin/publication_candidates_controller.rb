@@ -23,7 +23,10 @@ class Admin::PublicationCandidatesController < Admin::BaseController
   def approve
     publication = @candidate.approve
 
-    if publication.persisted?
+    if publication.persisted? && !publication.previously_new_record?
+      redirect_to admin_publication_candidates_path,
+                  notice: "«#{publication.title}» ya estaba en Publicaciones (la cargó otro integrante): quedó vinculada, no se duplicó."
+    elsif publication.persisted?
       redirect_to admin_publication_candidates_path, notice: "Se agregó «#{publication.title}» a Publicaciones."
     else
       redirect_to new_admin_publication_path(candidato: @candidate.id),
@@ -34,9 +37,12 @@ class Admin::PublicationCandidatesController < Admin::BaseController
   # Las que tienen DOI, revista y año, de una vez. Pensado para la primera
   # corrida, que encuentra más de cien.
   def approve_complete
-    approved = PublicationCandidate.pending.select(&:complete?).count { it.approve.persisted? }
-    redirect_to admin_publication_candidates_path,
-                notice: "Se #{approved == 1 ? "agregó 1 publicación" : "agregaron #{approved} publicaciones"}."
+    results = PublicationCandidate.pending.select(&:complete?).map(&:approve).select(&:persisted?)
+    added, linked = results.partition(&:previously_new_record?).map(&:size)
+
+    notice = "Se #{added == 1 ? "agregó 1 publicación" : "agregaron #{added} publicaciones"}."
+    notice += " #{linked == 1 ? "Otra ya estaba" : "Otras #{linked} ya estaban"} (el mismo artículo en la ficha de otro integrante): se vincularon, sin duplicar." if linked.positive?
+    redirect_to admin_publication_candidates_path, notice:
   end
 
   def dismiss

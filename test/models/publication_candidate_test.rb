@@ -57,6 +57,17 @@ class PublicationCandidateTest < ActiveSupport::TestCase
     assert @candidate.reload.approved?
   end
 
+  test "si otro coautor ya la aprobó con otro ID de BICYT, aprobar la vincula sin duplicar" do
+    first = Publication.create!(title: "A new endemic genus of tarantula", doi: "10.1234/coautoria", bicyt_id: 999, source: "bicyt")
+    @candidate.update!(doi: "10.1234/COAUTORIA", journal: "Zoosystema")
+
+    assert_no_difference "Publication.count" do
+      assert_equal first, @candidate.approve
+    end
+    assert @candidate.reload.approved?
+    assert_equal first, @candidate.publication
+  end
+
   test "sin DOI no se aprueba" do
     publication = @candidate.approve
 

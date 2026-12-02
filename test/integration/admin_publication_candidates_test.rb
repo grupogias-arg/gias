@@ -57,6 +57,17 @@ class AdminPublicationCandidatesTest < ActionDispatch::IntegrationTest
     assert @no_doi.reload.pending?
   end
 
+  test "aprobar las completas vincula las que ya estaban por DOI y lo dice" do
+    Publication.create!(title: "Completa", doi: "10.1234/completa", bicyt_id: 99, source: "bicyt")
+
+    assert_no_difference "Publication.count" do
+      post approve_complete_admin_publication_candidates_path
+    end
+    assert @complete.reload.approved?
+    follow_redirect!
+    assert_match "Se agregaron 0 publicaciones. Otra ya estaba", response.body
+  end
+
   test "descartar y volver a proponer" do
     patch dismiss_admin_publication_candidate_path(@no_doi)
     assert @no_doi.reload.dismissed?

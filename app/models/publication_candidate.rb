@@ -62,7 +62,18 @@ class PublicationCandidate < ApplicationRecord
   # Crea la publicación y marca el candidato como aprobado. Devuelve la
   # Publication; si no es válida (le falta el DOI, por ejemplo) no se guarda, y
   # el panel abre el formulario con lo que hay para completarlo a mano.
-  def approve(publication = build_publication_from_candidate)
+  #
+  # Si el DOI ya está en el sitio, vincula en vez de crear: un artículo en
+  # coautoría a veces figura en la ficha de cada autor con otro ID de
+  # producción, y al enriquecerlo la otra copia todavía no estaba aprobada.
+  # La Publication devuelta no es nueva (`previously_new_record?` es false).
+  def approve(publication = nil)
+    if publication.nil?
+      existing = link_existing_publication
+      return existing if existing
+      publication = build_publication_from_candidate
+    end
+
     transaction do
       update!(status: "approved", publication:) if publication.save
     end
@@ -86,13 +97,15 @@ class PublicationCandidate < ApplicationRecord
       values.each { |attribute, value| self[attribute] = value if self[attribute].blank? && value.present? }
     end
 
-    # Si el artículo ya estaba cargado a mano (mismo DOI), no se propone: se
-    # vincula, así la próxima corrida lo reconoce por el ID de BICYT.
+    # Si el artículo ya estaba en el sitio (mismo DOI, cargado a mano o
+    # aprobado desde la ficha de otro coautor), no se propone: se vincula, así
+    # la próxima corrida lo reconoce por el ID de BICYT. Devuelve la existente.
     def link_existing_publication
       return unless pending? && doi.present?
 
       existing = Publication.find_by("LOWER(doi) = ?", doi.downcase) or return
       existing.update_columns(bicyt_id:) if existing.bicyt_id.nil? && !Publication.exists?(bicyt_id:)
       update!(status: "approved", publication: existing)
+      existing
     end
 end
