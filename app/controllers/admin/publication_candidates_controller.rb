@@ -9,6 +9,7 @@ class Admin::PublicationCandidatesController < Admin::BaseController
     @last_run = SyncRun.last_run
     @last_success = SyncRun.last_success
     @unsynced_members = Member.ordered.where(bicyt_id: nil)
+    @duplicates = PublicationCandidate::Duplicates.new(@pending)
   end
 
   # Botón "Buscar publicaciones nuevas ahora": encola la misma corrida de los días 1 y 15.
@@ -37,8 +38,10 @@ class Admin::PublicationCandidatesController < Admin::BaseController
   # Las que tienen DOI, revista y año, de una vez. Pensado para la primera
   # corrida, que encuentra más de cien.
   def approve_complete
-    results = PublicationCandidate.pending.select(&:complete?).map(&:approve).select(&:persisted?)
-    added, linked = results.partition(&:previously_new_record?).map(&:size)
+    # Al aprobar una, sus copias (mismo DOI) se vinculan solas: por eso el reload.
+    candidates = PublicationCandidate.pending.select(&:complete?)
+    added = candidates.count { it.reload.pending? && it.approve.previously_new_record? }
+    linked = candidates.count { it.reload.approved? } - added
 
     notice = "Se #{added == 1 ? "agregó 1 publicación" : "agregaron #{added} publicaciones"}."
     notice += " #{linked == 1 ? "Otra ya estaba" : "Otras #{linked} ya estaban"} (el mismo artículo en la ficha de otro integrante): se vincularon, sin duplicar." if linked.positive?

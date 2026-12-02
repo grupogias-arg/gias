@@ -1,4 +1,5 @@
 <% content_for :title, "Encontradas en CONICET" %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
 
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div>
@@ -45,25 +46,53 @@
   <% end %>
 </div>
 
-<% complete = @pending.select(&:complete?) %>
+<%
+  complete = @pending.select(&:complete?)
+  complete_new = complete.reject { @duplicates.duplicate?(it) }
+  enriching = @pending.reject { it.enriched? || it.enrich_error.present? }
+%>
 
 <div class="mt-10 flex flex-wrap items-end justify-between gap-4">
   <h2 class="font-serif text-[24px] font-light">
     Para revisar <span class="font-mono text-[13px] text-ink-soft">(<%= @pending.size %>)</span>
   </h2>
-  <% if complete.size > 1 %>
-    <%= button_to "Aprobar las #{complete.size} que están completas", approve_complete_admin_publication_candidates_path,
+  <% if complete_new.size > 1 %>
+    <% repeated = complete.size - complete_new.size %>
+    <%= button_to "Aprobar las #{complete_new.size} que están completas", approve_complete_admin_publication_candidates_path,
                   class: "admin-button-primary",
-                  form: { data: { turbo_confirm: "Se van a agregar #{complete.size} publicaciones al sitio. ¿Seguimos?" } } %>
+                  form: { data: { turbo_confirm: "Se van a agregar #{complete_new.size} publicaciones al sitio" +
+                                                 (repeated.positive? ? " (y #{repeated} repetidas se vinculan sin duplicar)" : "") + ". ¿Seguimos?" } } %>
   <% end %>
 </div>
+
+<%#
+  El enriquecimiento (EnrichCandidateJob) va de a uno y con pausa: con la
+  primera búsqueda son más de cien y tarda varios minutos. Mientras tanto la
+  página se refresca sola.
+%>
+<% if enriching.any? %>
+  <div class="mt-4 border-l-2 border-ocre bg-paper-2 px-4 py-3 text-[15px]"
+       data-controller="auto-refresh" data-auto-refresh-seconds-value="15">
+    <p>
+      <strong class="font-medium">Completando datos en segundo plano: faltan <%= enriching.size %> de <%= @pending.size %>.</strong>
+      Para cada artículo se busca la revista, el DOI y el PDF en CONICET y en Crossref, de a uno.
+      <% minutes = (enriching.size * 5 / 60.0).ceil %>
+      Tarda <%= minutes <= 1 ? "alrededor de un minuto" : "unos #{minutes} minutos" %>.
+    </p>
+    <p class="mt-1 text-ink-soft">
+      No hace falta esperar con la página abierta: sigue aunque la cierres. Mientras esté abierta se actualiza sola.
+      Conviene aprobar recién cuando termine, así no quedan artículos sin DOI ni repetidos sin detectar.
+    </p>
+  </div>
+<% end %>
 
 <% if @pending.empty? %>
   <p class="mt-4 text-ink-soft">No hay nada nuevo para revisar.</p>
 <% else %>
   <p class="mt-2 max-w-[62ch] text-[14px] text-ink-soft">
     «Completa» quiere decir que tiene DOI, revista y año. A las que les falta algo, «Aprobar» abre el formulario
-    para completarlo. «Descartar» es para lo que no va en el sitio: no se vuelve a proponer.
+    para completarlo. «Descartar» es para lo que no va en el sitio: no se vuelve a proponer. Las marcadas como
+    «Repetida» son el mismo artículo cargado en la ficha de otro integrante: se vinculan, no se duplican.
   </p>
 
   <ul class="mt-6 divide-y divide-hairline border-y border-hairline">
@@ -86,16 +115,30 @@
             <% if candidate.pdf_url.present? %>
               <%= link_to "PDF abierto", candidate.pdf_url, class: "text-accent hover:underline", **new_tab %>
             <% end %>
-            <% if !candidate.enriched? && candidate.enrich_error.blank? %>
+            <% if @duplicates.duplicate?(candidate) %>
+              <span class="text-structure">Repetida</span>
+            <% elsif !candidate.enriched? && candidate.enrich_error.blank? %>
               <span class="text-ink-soft">Completando datos…</span>
             <% elsif candidate.missing.any? %>
               <span class="text-vino">Falta: <%= candidate.missing.to_sentence %></span>
             <% end %>
           </p>
+
+          <% if (existing = @duplicates.published(candidate)) %>
+            <p class="mt-1.5 text-[13.5px] text-ink-soft">
+              Ya está en Publicaciones (el mismo DOI, desde la ficha de otro integrante). «Vincular» no la duplica.
+            </p>
+          <% elsif (original = @duplicates.copy_of(candidate)) %>
+            <p class="mt-1.5 text-[13.5px] text-ink-soft">
+              Es el mismo artículo (mismo DOI) que «<%= original.title.truncate(60) %>»<%= ", de la ficha de #{original.member.name}" if original.member %>,
+              más arriba. Al aprobar uno, el otro se vincula solo.
+            </p>
+          <% end %>
         </div>
 
         <div class="flex shrink-0 items-center gap-1.5">
-          <%= button_to candidate.complete? ? "Aprobar" : "Completar y aprobar", approve_admin_publication_candidate_path(candidate),
+          <%= button_to @duplicates.published(candidate) ? "Vincular" : (candidate.complete? ? "Aprobar" : "Completar y aprobar"),
+                        approve_admin_publication_candidate_path(candidate),
                         class: "admin-button-primary py-1.5 text-[13.5px]" %>
           <%= button_to "Descartar", dismiss_admin_publication_candidate_path(candidate), method: :patch,
                         class: "admin-button py-1.5 text-[13.5px]" %>

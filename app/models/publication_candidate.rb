@@ -67,6 +67,7 @@ class PublicationCandidate < ApplicationRecord
   # coautoría a veces figura en la ficha de cada autor con otro ID de
   # producción, y al enriquecerlo la otra copia todavía no estaba aprobada.
   # La Publication devuelta no es nueva (`previously_new_record?` es false).
+  # Y al crearla, las otras copias pendientes con el mismo DOI se vinculan solas.
   def approve(publication = nil)
     if publication.nil?
       existing = link_existing_publication
@@ -75,10 +76,15 @@ class PublicationCandidate < ApplicationRecord
     end
 
     transaction do
-      update!(status: "approved", publication:) if publication.save
+      if publication.save
+        update!(status: "approved", publication:)
+        self.class.same_doi(publication.doi).pending.update_all(status: "approved", publication_id: publication.id)
+      end
     end
     publication
   end
+
+  scope :same_doi, ->(doi) { doi.present? ? where("LOWER(doi) = ?", doi.downcase) : none }
 
   # Sin argumentos, con los datos del candidato. Con los del formulario, esos
   # (la persona pudo corregir algo), pero siempre atada a BICYT.

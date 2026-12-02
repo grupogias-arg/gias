@@ -68,6 +68,17 @@ class PublicationCandidateTest < ActiveSupport::TestCase
     assert_equal first, @candidate.publication
   end
 
+  test "al aprobar, las otras copias pendientes con el mismo DOI se vinculan solas" do
+    @candidate.update!(doi: "10.1234/copia", journal: "Zoosystema")
+    copy = PublicationCandidate.create!(bicyt_id: 555, title: "A new endemic genus of tarantula", year: 2026,
+                                        journal: "Zoosystema", doi: "10.1234/COPIA")
+
+    publication = assert_difference("Publication.count", 1) { @candidate.approve }
+
+    assert copy.reload.approved?
+    assert_equal publication, copy.publication
+  end
+
   test "sin DOI no se aprueba" do
     publication = @candidate.approve
 

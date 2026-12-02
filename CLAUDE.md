@@ -112,9 +112,10 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
   - Un artículo en coautoría aparece en la ficha de cada autor **con el mismo
     ID de producción**: se propone una sola vez. En diciembre de 2026 eran 135
     artículos distintos entre los 7. **Pero no siempre**: 12 venían con otro
-    ID en la ficha de otro coautor. Esos se reconocen por el DOI: al aprobar,
-    si el DOI ya está en el sitio, el candidato se vincula a esa publicación
-    en vez de duplicarla.
+    ID en la ficha de otro coautor. Esos se reconocen por el DOI: el panel los
+    marca "Repetida" antes de aprobar (`PublicationCandidate::Duplicates`), al
+    aprobar uno las otras copias pendientes se vinculan solas, y si el DOI ya
+    está en el sitio el botón dice "Vincular" en vez de duplicarla.
 - **CONICET Digital** (`ri.conicet.gov.ar/handle/<handle>`): 92 de los 107
   artículos de Ferretti tienen handle. **En 2026 pasó a DSpace 7**: la página
   del ítem es una app de JavaScript sin metadatos en el HTML. `ConicetDigital`
@@ -162,6 +163,9 @@ cada paper a mano. **Es viable y no depende de que el grupo mande nada.**
    del trabajo (revista y autores completos), CONICET Digital (DOI y PDF
    abierto) y Crossref. De a uno y con pausa, porque la primera corrida
    encuentra más de cien. Si falla, el candidato queda pendiente sin DOI.
+   Mientras haya candidatos sin completar, el panel lo avisa (cuántos faltan y
+   un tiempo estimado) y se refresca solo cada 15 s
+   (`auto_refresh_controller.js`, con morph para no mover el scroll).
 4. En `/admin/publicaciones/encontradas` alguien aprueba (se crea la
    `Publication`) o descarta. Lo descartado se recuerda para no volver a
    proponerlo, y se puede recuperar. A las incompletas, "Aprobar" les abre el

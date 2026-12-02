@@ -68,6 +68,17 @@ class AdminPublicationCandidatesTest < ActionDispatch::IntegrationTest
     assert_match "Se agregaron 0 publicaciones. Otra ya estaba", response.body
   end
 
+  test "avisa antes de aprobar cuáles son repetidas y cuáles se están completando" do
+    Publication.create!(title: "Completa", doi: "10.1234/completa", bicyt_id: 99, source: "bicyt")
+    PublicationCandidate.create!(bicyt_id: 3, title: "Sin completar todavía", year: 2026)
+
+    get admin_publication_candidates_path
+
+    assert_select "li#publication_candidate_#{@complete.id}", text: /Repetida/
+    assert_select "li#publication_candidate_#{@complete.id} button", text: "Vincular"
+    assert_select "[data-controller=auto-refresh]", text: /faltan 1 de 3/
+  end
+
   test "descartar y volver a proponer" do
     patch dismiss_admin_publication_candidate_path(@no_doi)
     assert @no_doi.reload.dismissed?
